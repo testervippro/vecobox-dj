@@ -1,0 +1,7 @@
+{
+  "versionCode": 2,
+  "versionName": "0.2",
+  "minVersionCode": 2,
+  "apk": "https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk",
+  "notes": "Tự cập nhật, MASTER bật/tắt Smart CFX, SHIFT + MASTER đổi preset, Tạo playlist có loading."
+}

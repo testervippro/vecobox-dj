@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vecobox DJ · App DJ trên Android cho bàn DDJ-FLX2</title>
+<meta name="description" content="Vecobox DJ: app DJ trên điện thoại Android, điều khiển bằng bàn DDJ-FLX2. Auto Mix, Super Smart Fader, tự tắt vocal trùng, nhạc từ Google Drive, xuất rekordbox XML.">
+<style>
+  :root {
+    --bg: #0b0c10;
+    --panel: #15171d;
+    --panel2: #1d2028;
+    --line: #2a2e38;
+    --text: #f2f3f5;
+    --sub: #9aa0ab;
+    --acc: #ffa200;
+    --on-acc: #111;
+    --blue: #2c9eff;
+    --orange: #ff782c;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--acc); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* thanh trên */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 12, 16, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--acc);
+    display: grid; place-items: center;
+  }
+  .logo::after { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--on-acc); }
+  nav { display: flex; gap: 20px; margin-left: auto; }
+  nav a { color: var(--sub); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; font-size: 16px;
+    border: 1px solid var(--line); color: var(--text); background: var(--panel2);
+  }
+  .btn.primary { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* mở đầu */
+  .hero { padding: 72px 0 40px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--acc); }
+  .hero p.lead { font-size: 19px; color: var(--sub); max-width: 680px; margin: 0 0 28px; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero .meta { color: var(--sub); font-size: 14px; margin-top: 14px; }
+  .shot {
+    margin-top: 44px; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 32px; margin: 0 0 8px; letter-spacing: -.01em; }
+  section p.intro { color: var(--sub); margin: 0 0 32px; max-width: 760px; }
+  h3 { font-size: 21px; margin: 36px 0 10px; }
+  h4 { font-size: 17px; margin: 24px 0 8px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--sub); font-size: 15px; }
+  .card .ic { width: 38px; height: 38px; border-radius: 10px; background: rgba(255, 162, 0, .14); color: var(--acc); display: grid; place-items: center; font-size: 20px; margin-bottom: 14px; }
+
+  .two { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; align-items: center; }
+  .two img { border-radius: 14px; border: 1px solid var(--line); }
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } nav { display: none; } }
+
+  /* bảng giá */
+  .prices { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .price { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; text-align: center; }
+  .price .n { color: var(--sub); font-weight: 700; }
+  .price .v { font-size: 30px; font-weight: 800; margin: 6px 0 2px; }
+  .price .s { color: var(--sub); font-size: 14px; min-height: 22px; }
+  .price.best { background: rgba(255, 162, 0, .16); border-color: var(--acc); }
+  .price.best .s { color: var(--text); }
+  .free { margin-top: 16px; color: var(--sub); font-size: 15px; }
+
+  /* các bước */
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 16px 62px; position: relative; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 16px; top: 14px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color: var(--on-acc);
+    display: grid; place-items: center; font-weight: 800; font-size: 15px;
+  }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center; }
+  .seller { font-weight: 700; }
+
+  /* hướng dẫn */
+  .guide { display: grid; grid-template-columns: 230px 1fr; gap: 40px; }
+  .toc { position: sticky; top: 84px; align-self: start; font-size: 14px; }
+  .toc a { display: block; color: var(--sub); text-decoration: none; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); }
+  .toc a:hover { color: var(--text); border-left-color: var(--acc); }
+  @media (max-width: 900px) { .guide { grid-template-columns: 1fr; } .toc { position: static; } }
+  .guide article h3:first-child { margin-top: 0; }
+  .guide article h3 { padding-top: 10px; scroll-margin-top: 80px; }
+  .guide ul, .guide ol { padding-left: 22px; }
+  .guide li { margin: 4px 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 15px; }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0 18px; }
+  .tbl table { margin: 0; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel2); color: var(--sub); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .tag.new { background: rgba(255, 162, 0, .18); color: var(--acc); }
+  .tag.chg { background: rgba(44, 158, 255, .18); color: var(--blue); }
+  .tag.orig { background: var(--panel2); color: var(--sub); }
+  .note { background: var(--panel); border-left: 3px solid var(--acc); border-radius: 0 12px 12px 0; padding: 12px 16px; color: var(--sub); font-size: 15px; margin: 14px 0; }
+  kbd { background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font: 600 13px/1.6 inherit; }
+  figure { margin: 18px 0; }
+  figcaption { color: var(--sub); font-size: 14px; margin-top: 8px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { color: var(--sub); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 60px; color: var(--sub); font-size: 14px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo"></span>Vecobox DJ</a>
+    <nav>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#gia">Bảng giá</a>
+      <a href="#cai-dat-app">Cài đặt app</a>
+      <a href="#huong-dan">Hướng dẫn</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <h1>Mix nhạc bằng <span>điện thoại</span><br>và bàn DDJ-FLX2</h1>
+    <p class="lead">Vecobox DJ biến điện thoại Android thành phần mềm DJ hai deck: cắm bàn FLX2 vào là chơi, tự tính điểm chuyển bài, tự mix trọn playlist, tự tắt lời bị chồng khi chuyển bài.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk">⬇ Tải APK cho Android</a>
+      <a class="btn" href="#huong-dan">Xem hướng dẫn</a>
+    </div>
+    <div class="meta">Phiên bản 0.2 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
+    <div class="shot"><img src="img/main.jpg?v=2" alt="Màn hình chính Vecobox DJ: hai deck, sóng nhạc, mixer và 8 pad mỗi bên" width="1400" height="627"></div>
+  </div>
+
+  <section id="tinh-nang">
+    <div class="wrap">
+      <h2>Tính năng</h2>
+      <p class="intro">Mọi phím trên DDJ-FLX2 chạy như hướng dẫn của bàn; Vecobox DJ thêm các trợ thủ để chuyển bài mượt mà không cần nhiều năm tập.</p>
+      <div class="grid">
+        <div class="card"><div class="ic">⟲</div><h3>Auto Mix</h3><p>Phát bài đầu, app tự chuyển hết playlist: đúng phách, kéo crossfader, đổi bass, nạp bài kế.</p></div>
+        <div class="card"><div class="ic">⇅</div><h3>Super Smart Fader</h3><p>Chỉ cần đẩy volume bài mới lên, app tự khớp tempo, phách và đổi bass theo bài to hơn.</p></div>
+        <div class="card"><div class="ic">🎤</div><h3>Tự tắt vocal trùng</h3><p>Tách lời bằng AI ngay trên máy; hai bài cùng hát thì tắt dần lời một bài, giữ nhạc nền.</p></div>
+        <div class="card"><div class="ic">▶</div><h3>Mốc START B</h3><p>App tính sẵn lúc cho bài mới vào để DROP nổ đúng khi bài cũ hết nhạc; lệch khoảng 3 ms.</p></div>
+        <div class="card"><div class="ic">☁</div><h3>Nhạc từ Google Drive</h3><p>Chọn thư mục trên Drive, app phân tích BPM, tông, DROP mà không chép nhạc vào máy.</p></div>
+        <div class="card"><div class="ic">≡</div><h3>Tạo playlist thông minh</h3><p>Xếp bài để mỗi lần chuyển lệch tempo dưới 3% và hợp tông (Camelot).</p></div>
+        <div class="card"><div class="ic">◉</div><h3>Chọn bài ngay trên bàn</h3><p>Bấm hai SHIFT: nút CUE tai nghe chọn bài, MASTER nạp bài; không cần chạm màn hình.</p></div>
+        <div class="card"><div class="ic">✦</div><h3>Hot cue, Pad FX, Loop, Sampler</h3><p>8 pad mỗi deck, 16 hiệu ứng pad, Smart CFX 5 preset, sampler thay được bằng âm của bạn.</p></div>
+        <div class="card"><div class="ic">●</div><h3>Ghi âm buổi diễn</h3><p>Ghi cả set ra file: bản miễn phí AAC 128 kbps, bản Pro WAV gốc không nén.</p></div>
+        <div class="card"><div class="ic">⇪</div><h3>Xuất sang rekordbox</h3><p>Xuất file XML gồm BPM, tông, beatgrid, cue INTRO/DROP/OUTRO và điểm chuyển bài.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gia">
+    <div class="wrap">
+      <h2>Bảng giá</h2>
+      <p class="intro">Bản miễn phí dùng đủ chức năng, giới hạn 30 phút chơi mỗi phiên và xuất rekordbox tối đa 10 bài. Pro: chơi không giới hạn, ghi âm WAV gốc, xuất cả thư viện.</p>
+      <div class="prices">
+        <div class="price"><div class="n">1 tháng</div><div class="v">15.000 ₫</div><div class="s">&nbsp;</div></div>
+        <div class="price"><div class="n">6 tháng</div><div class="v">60.000 ₫</div><div class="s">10.000 ₫/tháng</div></div>
+        <div class="price"><div class="n">1 năm</div><div class="v">110.000 ₫</div><div class="s">≈ 9.200 ₫/tháng</div></div>
+        <div class="price best"><div class="n">Vĩnh viễn</div><div class="v">235.000 ₫</div><div class="s">trả một lần</div></div>
+      </div>
+
+      <h3>Cách mua</h3>
+      <ol class="steps">
+        <li>Cài app, mở <b>⚙ Cài đặt → Tài khoản &amp; Gói</b>, nhập số điện thoại của bạn.</li>
+        <li>Nhắn Zalo hoặc Facebook cho người bán: số điện thoại đã nhập và gói muốn mua.</li>
+        <li>Chuyển khoản theo hướng dẫn của người bán.</li>
+        <li>Người bán kích hoạt xong, trong app bấm <b>Nâng cấp Pro → Cập nhật gói</b> (hoặc tắt hẳn app rồi mở lại). Cài đặt hiện “Pro · … · đến …”.</li>
+      </ol>
+      <div class="contact">
+        <span class="seller">Người bán: Kiều Xuân Thoại · Zalo 0868 726 265</span>
+        <a class="btn primary" href="https://zalo.me/0868726265" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <a class="btn" href="https://m.me/thoai.kieu.79" target="_blank" rel="noopener">Nhắn Facebook</a>
+      </div>
+      <p class="free">Gói gắn với số điện thoại, không gắn với máy: đổi điện thoại chỉ cần cài app và nhập lại đúng số. Gia hạn sớm được cộng nối tiếp vào hạn cũ.</p>
+    </div>
+  </section>
+
+  <section id="cai-dat-app">
+    <div class="wrap">
+      <h2>Cài đặt app</h2>
+      <p class="intro">Vecobox DJ phát hành dạng file APK, chưa có trên Google Play.</p>
+      <ol class="steps">
+        <li>Mở trang này trên điện thoại Android, bấm <b>Tải APK cho Android</b> (khoảng 85 MB, nên dùng Wi-Fi).</li>
+        <li>Mở file <code>vecobox-dj.apk</code> vừa tải. Android hỏi “Cho phép cài ứng dụng không rõ nguồn gốc” thì bấm <b>Cài đặt</b> → bật <b>Cho phép từ nguồn này</b> cho trình duyệt, rồi quay lại.</li>
+        <li>Bấm <b>Cài đặt</b>. Nếu Play Protect cảnh báo ứng dụng lạ, bấm <b>Chi tiết khác → Vẫn cài đặt</b>.</li>
+        <li>Mở Vecobox DJ, xoay ngang điện thoại. Lần đầu mở thư viện, cho phép app đọc nhạc và âm thanh.</li>
+      </ol>
+      <div class="note">Cần điện thoại Android 10 trở lên, chip 64-bit (ARM64). Đã thử trên Pixel 9 Pro. Khi có bản mới, app tự hỏi cập nhật, tải về và mở trình cài; bản mới cài đè lên bản cũ, giữ nguyên thư viện và cài đặt.</div>
+    </div>
+  </section>
+
+  <section id="huong-dan">
+    <div class="wrap">
+      <h2>Hướng dẫn sử dụng chi tiết</h2>
+      <p class="intro">Từ lúc cắm bàn tới khi chơi trọn một set.</p>
+      <div class="guide">
+        <aside class="toc">
+          <a href="#hd-chuan-bi">1. Chuẩn bị</a>
+          <a href="#hd-ket-noi">2. Kết nối lần đầu</a>
+          <a href="#hd-man-hinh">3. Màn hình chính</a>
+          <a href="#hd-thu-vien">4. Thư viện và playlist</a>
+          <a href="#hd-chuyen-bai">5. Chuyển bài</a>
+          <a href="#hd-pad">6. Pad: Hot cue, FX, Loop, Sampler</a>
+          <a href="#hd-phim">7. Phím trên DDJ-FLX2</a>
+          <a href="#hd-cai-dat">8. Cài đặt</a>
+          <a href="#hd-rekordbox">9. Xuất sang rekordbox</a>
+          <a href="#hd-su-co">10. Xử lý sự cố</a>
+        </aside>
+        <article>
+
+          <h3 id="hd-chuan-bi">1. Chuẩn bị</h3>
+          <div class="tbl"><table>
+            <tr><th>Thiết bị</th><th>Ghi chú</th></tr>
+            <tr><td>Điện thoại Android</td><td>Android 10+, dùng màn hình ngang</td></tr>
+            <tr><td>Bàn DDJ-FLX2</td><td>Cắm vào điện thoại bằng cáp USB-C</td></tr>
+            <tr><td>Loa hoặc tai nghe</td><td>Bluetooth (tiện, nhưng trễ 350–700 ms) hoặc có dây cắm vào bàn (gần như không trễ)</td></tr>
+            <tr><td>Nhạc</td><td>MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, AIFF; trong máy hoặc trên Google Drive</td></tr>
+          </table></div>
+          <p><b>Luồng dùng cơ bản:</b></p>
+          <ol>
+            <li>Cắm FLX2 vào điện thoại, mở Vecobox DJ.</li>
+            <li>Chọn ngõ ra âm thanh trong ⚙ Cài đặt.</li>
+            <li>Mở Thư viện, thêm thư mục nhạc, đợi phân tích xong, bấm <b>Tạo playlist</b>.</li>
+            <li>Nạp bài lên deck 1 và deck 2, chơi bằng bàn FLX2.</li>
+            <li>Chuyển bài theo mốc START B, hoặc bật <b>Auto Mix</b> để app tự chuyển.</li>
+          </ol>
+
+          <h3 id="hd-ket-noi">2. Kết nối lần đầu</h3>
+          <ol>
+            <li>Cắm FLX2 vào điện thoại. Android hỏi mở bằng Vecobox DJ thì chọn <b>Luôn luôn</b>.</li>
+            <li>Kiểm tra đèn MIDI dưới nút đĩa ở giữa màn hình: chấm xanh lá là đã kết nối, xám là chưa, nháy trắng là đang nhận tín hiệu từ bàn.</li>
+            <li>Vào <b>⚙ Cài đặt → Ngõ ra âm thanh</b>, chọn nơi phát nhạc.</li>
+          </ol>
+          <div class="tbl"><table>
+            <tr><th>Ngõ ra</th><th>Phát ra đâu</th><th>Độ trễ</th><th>Dùng khi</th></tr>
+            <tr><td>Điện thoại / Bluetooth<br><span class="tag orig">mặc định</span></td><td>Loa Bluetooth đang kết nối; không có thì tai nghe dây rồi loa điện thoại</td><td>Khoảng 380–400 ms với loa/tai nghe Bluetooth phổ biến</td><td>Tập, mix chuyển bài, phát nhạc nền với Auto Mix</td></tr>
+            <tr><td>Bàn DJ (FLX2)</td><td>Cổng MASTER sau bàn; tai nghe cắm vào bàn để nghe trước</td><td>Khoảng 15–30 ms</td><td>Scratch, nghe trước bài sắp vào</td></tr>
+          </table></div>
+          <div class="note">Ngõ ra đang dùng hiện ở đầu màn Cài đặt (ví dụ “🔊 Loa điện thoại”). Khi phát qua Bluetooth, sóng nhạc tự lùi đúng bằng độ trễ để khớp với tiếng đang nghe; muốn scratch thì nên dùng ngõ ra Bàn DJ.</div>
+
+          <h3 id="hd-man-hinh">3. Màn hình chính</h3>
+          <p>Deck 1 bên trái, deck 2 bên phải, mixer ở giữa phía dưới.</p>
+          <div class="tbl"><table>
+            <tr><th>Vùng</th><th>Tác dụng</th></tr>
+            <tr><td>Ảnh bìa, tên bài, thời gian còn lại</td><td>Chạm tên bài để mở thư viện nạp bài cho deck đó</td></tr>
+            <tr><td>Thanh tổng quan cả bài</td><td>Kim phát chạy từ trái sang phải; vạch START B, DROP, hot cue hiện ở đây</td></tr>
+            <tr><td>Nút đĩa + đèn MIDI</td><td>Mở thư viện; đèn báo kết nối FLX2</td></tr>
+            <tr><td>Ô BPM</td><td>BPM sau chỉnh tempo, % tempo, tông Camelot. Giữ lâu để sửa DROP</td></tr>
+            <tr><td>Ô dải tempo</td><td>Chạm để đổi ±6 / ±10 / ±16 / ±25 / WIDE</td></tr>
+            <tr><td>SYNC</td><td>Khớp tempo và phách với deck kia; chữ vàng là đang bật</td></tr>
+            <tr><td>REC</td><td>Ghi âm cả buổi vào thư mục Music</td></tr>
+            <tr><td>⚙</td><td>Mở Cài đặt</td></tr>
+            <tr><td>Dòng chữ vàng</td><td>Thứ tự bài trong playlist (ví dụ 9/80) và tên bài, chạy chữ khi dài</td></tr>
+            <tr><td>CFX, HOT CUE, PAD FX, LOOP, SAMPLER</td><td>Cột bên: loại hiệu ứng núm CFX và chế độ của 8 pad</td></tr>
+            <tr><td>Sóng nhạc</td><td>Kim phát ở giữa; chụm/mở hai ngón để thu/phóng (1,5–40 giây, mặc định 3,5 giây; app nhớ mức bạn chỉnh); kéo một ngón để scratch</td></tr>
+            <tr><td>Mixer</td><td>HI / MID / LOW / CFX mỗi kênh, fader kênh có đồng hồ mức, crossfader ở giữa</td></tr>
+            <tr><td>PLAY, CUE, 8 pad A–H</td><td>Hàng dưới cùng, như trên bàn FLX2; EDIT để xoá hot cue bằng cách chạm pad</td></tr>
+          </table></div>
+          <p><b>Dấu trên sóng nhạc:</b></p>
+          <ul>
+            <li>Tam giác cam ở mép: điểm CUE.</li>
+            <li>Ô có chữ A–H: hot cue.</li>
+            <li>Vùng vàng mờ: đoạn loop đang chạy.</li>
+            <li>Vạch vàng nét đứt: DROP của bài.</li>
+            <li>Dải xanh và chữ START A/B: đoạn chuyển bài; tới vạch này thì cho deck kia vào.</li>
+            <li>Số Bars (ví dụ 20.3 Bars): ô nhịp và phách đang phát.</li>
+          </ul>
+
+          <h3 id="hd-thu-vien">4. Thư viện và playlist</h3>
+          <figure>
+            <img src="img/library.jpg" alt="Thư viện: danh sách bài kèm BPM, tông, thời lượng và nút nạp deck 1, deck 2" width="1400" height="627" loading="lazy">
+            <figcaption>Thư viện: mỗi dòng có BPM, tông Camelot, thời lượng và nút nạp vào deck 1 (xanh) hoặc deck 2 (cam).</figcaption>
+          </figure>
+          <div class="tbl"><table>
+            <tr><th>Nút</th><th>Tác dụng</th></tr>
+            <tr><td>Ô tìm kiếm</td><td>Lọc theo tên bài hoặc nghệ sĩ</td></tr>
+            <tr><td>Tạo playlist</td><td>Xếp các bài đang hiện thành playlist chuyển bài mượt</td></tr>
+            <tr><td>📁 Tên playlist ▾</td><td>Chọn playlist; đây là playlist mà CUSTOM và Auto Mix dùng</td></tr>
+            <tr><td>+ Thư mục</td><td>Chọn thư mục nhạc trong máy hoặc trên Google Drive; quét cả thư mục con</td></tr>
+            <tr><td>+ File</td><td>Thêm lẻ từng file</td></tr>
+            <tr><td>Xuất rekordbox</td><td>Xuất file XML để mở trong rekordbox (mục 9)</td></tr>
+            <tr><td>1 / 2</td><td>Nạp bài vào deck 1 / deck 2 (deck đang phát thì không nạp được)</td></tr>
+          </table></div>
+          <h4>Phân tích tự động</h4>
+          <p>Mỗi bài mới được tính BPM, tông, sóng nhạc và các điểm INTRO / DROP / BREAK / OUTRO. Thanh tiến độ màu vàng báo đã xong bao nhiêu bài. Bài trong máy mất khoảng 2–3 giây; kết quả được lưu nên không phải phân tích lại.</p>
+          <h4>Nhạc trên Google Drive</h4>
+          <p>Bấm <b>+ Thư mục</b> → menu ☰ → <b>Drive</b> → chọn thư mục. App không giữ nhạc trong máy, chỉ lưu kết quả phân tích (vài chục MB cho 100 bài); tên playlist lấy đúng tên thư mục trên Drive. Đổi lại, nạp bài cần mạng: khoảng 32 MB mỗi bài FLAC.</p>
+          <h4>Tạo playlist</h4>
+          <ul>
+            <li>Bỏ bài trùng (cùng tên bài và nghệ sĩ).</li>
+            <li>Xếp tempo tăng dần từng chút, ưu tiên bài kế lệch không quá 3%.</li>
+            <li>Trong cùng mức tempo, ưu tiên hợp tông, rồi năng lượng tăng nhẹ.</li>
+          </ul>
+          <h4>CUSTOM: chọn bài ngay trên bàn</h4>
+          <p>Bấm cả hai nút <kbd>SHIFT</kbd> trong vòng 1 giây để bật/tắt. Khi bật, <kbd>CUE</kbd> tai nghe 1/2 chọn bài lên/xuống trong playlist, <kbd>MASTER</kbd> nạp bài vào deck rảnh. Dòng chữ vàng hiện “bài đang phát │ ▸ bài đang chọn”.</p>
+
+          <h3 id="hd-chuyen-bai">5. Chuyển bài</h3>
+          <h4>Mốc START B</h4>
+          <ol>
+            <li>Bài A đang phát, bài B nạp trên deck kia và đang dừng.</li>
+            <li>App lấy lúc hết nhạc của A và điểm DROP của B, tính ngược xem phải cho B vào từ khi nào (tối đa 32 ô nhịp trước).</li>
+            <li>Trên sóng của A hiện dải xanh và chữ START B. Tới vạch đó, bấm PLAY deck B (đã bật SYNC).</li>
+            <li>Nạp nhầm bài, đổi bài hoặc để A chạy quá mốc: app tự tính lại.</li>
+          </ol>
+          <h4>Sửa DROP khi app nhận sai</h4>
+          <p>Giữ lâu ô BPM của deck đó để mở menu:</p>
+          <ul>
+            <li><b>Đặt DROP tại vị trí đang phát</b>: nghe tới đúng đoạn drop rồi bấm; app làm tròn vào ô nhịp gần nhất.</li>
+            <li><b>DROP sớm hơn / muộn hơn 8 ô nhịp</b>: nhảy sang câu nhạc trước hoặc sau.</li>
+            <li><b>DROP tự động</b>: bỏ chỉnh tay.</li>
+          </ul>
+          <h4>Ba chế độ tự động (⚙ Cài đặt → Chuyển bài)</h4>
+          <div class="tbl"><table>
+            <tr><th>Chế độ</th><th>Bạn làm</th><th>App tự làm</th></tr>
+            <tr><td>Auto Mix</td><td>Phát bài đầu tiên</td><td>Tới START B tự PLAY bài sau đúng phách, kéo crossfader, khớp phách, đổi bass, tắt lời trùng, nạp bài kế trong playlist</td></tr>
+            <tr><td>Super Smart Fader</td><td>Cho hai bài cùng chạy, chỉ đẩy volume bài mới lên, kéo bài cũ xuống</td><td>Bài to hơn làm chủ nhịp; bài kia tự bám tempo và phách; chỉ bài to hơn có bass; tắt lời bài nhỏ hơn khi trùng</td></tr>
+            <tr><td>Tự tắt vocal trùng</td><td>Chuyển bài như bình thường</td><td>Hai bài cùng hát thì tắt dần lời một bài trong 0,3 giây, giữ nhạc nền; hết trùng thì bật lại</td></tr>
+          </table></div>
+          <div class="note">Tách lời dùng mô hình AI Spleeter chạy ngay trên điện thoại, khoảng 7–8 giây mỗi bài, không gửi nhạc đi đâu. Spleeter có thể còn sót chút lời.</div>
+
+          <h3 id="hd-pad">6. Pad: Hot cue, Pad FX, Loop, Sampler</h3>
+          <p>Đổi chế độ bằng nút ở cột bên màn hình, hoặc <kbd>SHIFT</kbd> + <kbd>BEAT SYNC</kbd> trên bàn (mỗi lần bấm sang chế độ kế).</p>
+          <div class="tbl"><table>
+            <tr><th>Chế độ</th><th>Bấm pad</th><th>SHIFT + pad</th></tr>
+            <tr><td>HOT CUE</td><td>Pad trống: đặt hot cue (đang loop thì lưu cả loop). Pad đã đặt: nhảy tới và phát; khi đang dừng thì giữ để nghe thử</td><td>Xoá hot cue</td></tr>
+            <tr><td>PAD FX</td><td>Giữ để bật hiệu ứng, nhả để tắt; ECHO, REVERB còn đuôi vang</td><td>—</td></tr>
+            <tr><td>LOOP</td><td>Loop 1/32 tới 4 phách; bấm lại cùng pad để thoát</td><td>—</td></tr>
+            <tr><td>SAMPLER</td><td>Phát âm của ô; bấm lại thì phát lại từ đầu</td><td>Dừng âm đang phát</td></tr>
+          </table></div>
+          <div class="tbl"><table>
+            <tr><th>Pad</th><th>FX 1</th><th>FX 2</th></tr>
+            <tr><td>A</td><td>ROLL 1/2</td><td>ROLL 1/16</td></tr>
+            <tr><td>B</td><td>SWEEP</td><td>ROLL 1/32</td></tr>
+            <tr><td>C</td><td>FLANGER 16</td><td>ECHO 3/4</td></tr>
+            <tr><td>D</td><td>V.BRAKE 3/4</td><td>ECHO 1</td></tr>
+            <tr><td>E</td><td>ECHO 1/4</td><td>FLANGER 8</td></tr>
+            <tr><td>F</td><td>ECHO 1/2</td><td>REVERB 80</td></tr>
+            <tr><td>G</td><td>REVERB 60</td><td>V.BRAKE 2</td></tr>
+            <tr><td>H</td><td>CRUSH 50</td><td>CRUSH 80</td></tr>
+          </table></div>
+          <p>Sampler có sẵn 8 âm: AIR HORN, SIREN, LASER, KICK, CLAP, RISER, IMPACT, HAT. Thay bằng file của bạn trong ⚙ Cài đặt → Sampler (chạm ô để chọn file, giữ lâu để về âm có sẵn; tối đa 15 giây mỗi âm).</p>
+
+          <h3 id="hd-phim">7. Phím trên DDJ-FLX2</h3>
+          <p><span class="tag orig">Gốc</span> chạy như hướng dẫn của bàn · <span class="tag new">Mới</span> Vecobox DJ thêm · <span class="tag chg">Đổi</span> Vecobox DJ làm khác.</p>
+          <h4>Mỗi deck</h4>
+          <div class="tbl"><table>
+            <tr><th>Phím</th><th>Thao tác</th><th>Tác dụng</th><th></th></tr>
+            <tr><td>Đĩa jog</td><td>Xoay mặt trên</td><td>Scratch</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>Đĩa jog</td><td>Xoay vành ngoài</td><td>Đẩy nhịp nhanh / chậm</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>Đĩa jog</td><td>SHIFT + xoay</td><td>Tua nhanh tới / lui</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>PLAY/PAUSE</td><td>Bấm</td><td>Phát / dừng</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>CUE</td><td>Bấm khi dừng / khi phát</td><td>Đặt CUE tại chỗ đang đứng / về CUE và dừng</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>CUE</td><td>Giữ khi ở CUE</td><td>Nghe thử, nhả ra quay về CUE</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>CUE</td><td>SHIFT + bấm</td><td>Về đầu bài</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>BEAT SYNC</td><td>Bấm</td><td>Khớp tempo và phách; bấm lại để tắt</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>BEAT SYNC</td><td>SHIFT + bấm</td><td>Chuyển chế độ pad</td><td><span class="tag chg">Đổi</span></td></tr>
+            <tr><td>TEMPO</td><td>Kéo</td><td>Chỉnh tốc độ trong dải đang chọn</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>SHIFT × 2</td><td>Bấm cả hai SHIFT trong 1 giây</td><td>Bật/tắt CUSTOM (chọn bài trên bàn)</td><td><span class="tag new">Mới</span></td></tr>
+            <tr><td>Pad</td><td>Bấm / SHIFT + bấm</td><td>Theo chế độ pad / xoá hot cue, dừng sampler</td><td><span class="tag orig">Gốc</span></td></tr>
+          </table></div>
+          <h4>Mixer</h4>
+          <div class="tbl"><table>
+            <tr><th>Phím</th><th>Thao tác</th><th>Tác dụng</th><th></th></tr>
+            <tr><td>HI / MID / LOW</td><td>Vặn</td><td>EQ cao / trung / trầm</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>CFX</td><td>Vặn</td><td>Filter, hoặc Smart CFX khi bật; gần tâm ±6% không có hiệu ứng</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>Fader kênh</td><td>SHIFT + đẩy lên / kéo về đáy</td><td>Fader Start: phát từ CUE / về CUE</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>Crossfader</td><td>SHIFT + gạt</td><td>Crossfader Start</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>CUE tai nghe 1/2</td><td>Bấm (CUSTOM tắt)</td><td>Nghe trước kênh trong tai nghe cắm vào bàn</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>CUE tai nghe 1/2</td><td>Bấm (CUSTOM bật)</td><td>Chọn bài lên / xuống</td><td><span class="tag new">Mới</span></td></tr>
+            <tr><td>CUE tai nghe</td><td>SHIFT + bấm</td><td>Đổi preset Smart CFX: ECHO, SPACE, CRUSH, NOISE, JET</td><td><span class="tag orig">Gốc</span></td></tr>
+            <tr><td>MASTER</td><td>Bấm (CUSTOM bật)</td><td>Nạp bài đang chọn vào deck rảnh</td><td><span class="tag new">Mới</span></td></tr>
+            <tr><td>MASTER</td><td>Bấm (CUSTOM tắt)</td><td>Bật/tắt Smart CFX; nút CFX trên màn hình sáng vàng khi bật</td><td><span class="tag chg">Đổi</span></td></tr>
+            <tr><td>MASTER</td><td>SHIFT + bấm</td><td>Đổi preset Smart CFX kế tiếp: ECHO → SPACE → CRUSH → NOISE → JET</td><td><span class="tag chg">Đổi</span></td></tr>
+            <tr><td>SMART FADER</td><td>Bấm</td><td>Chữ CROSSFADER trên màn hình chuyển vàng</td><td><span class="tag chg">Đổi</span></td></tr>
+          </table></div>
+
+          <h3 id="hd-cai-dat">8. Cài đặt</h3>
+          <figure>
+            <img src="img/settings.jpg" alt="Màn Cài đặt: Chuyển bài, Ngõ ra âm thanh, Chất lượng ghi âm" width="1400" height="541" loading="lazy">
+            <figcaption>Cài đặt: các chế độ chuyển bài, ngõ ra âm thanh và chất lượng ghi âm.</figcaption>
+          </figure>
+          <div class="tbl"><table>
+            <tr><th>Mục</th><th>Tác dụng</th><th>Mặc định</th></tr>
+            <tr><td>Tài khoản &amp; Gói</td><td>Số điện thoại và gói đang dùng</td><td>Miễn phí</td></tr>
+            <tr><td>Auto Mix</td><td>App tự chuyển bài trọn playlist</td><td>Bật</td></tr>
+            <tr><td>Super Smart Fader</td><td>Chỉ cần đẩy volume, app khớp nhịp, đổi bass, tắt lời trùng</td><td>Tắt</td></tr>
+            <tr><td>Tự tắt vocal trùng</td><td>Tắt lời một bài khi hai bài cùng hát</td><td>Tắt</td></tr>
+            <tr><td>Ngõ ra âm thanh</td><td>Điện thoại / Bluetooth hoặc Bàn DJ (FLX2)</td><td>Điện thoại</td></tr>
+            <tr><td>Chất lượng ghi âm</td><td>AAC 128 kbps (.m4a) hoặc WAV gốc (Pro)</td><td>AAC</td></tr>
+            <tr><td>Custom, Quantize</td><td>Chọn bài trên bàn; hot cue/loop bắt vào phách</td><td>Tắt / Bật</td></tr>
+            <tr><td>CUE ở phách đầu</td><td>Nạp bài là đặt sẵn CUE ở phách đầu có tiếng</td><td>Tắt</td></tr>
+            <tr><td>Chặn thông báo</td><td>Bật Không làm phiền khi mở app, rời app là trả lại</td><td>Tắt</td></tr>
+            <tr><td>Sampler</td><td>Thay 8 âm bằng file của bạn</td><td>Âm có sẵn</td></tr>
+          </table></div>
+
+          <h3 id="hd-rekordbox">9. Xuất sang rekordbox</h3>
+          <ol>
+            <li>Thư viện → <b>Xuất rekordbox</b>. App lưu file <code>.xml</code> gồm BPM, tông, beatgrid, cue INTRO / DROP / BREAK / OUTRO, hot cue A–D, cue “START B → bài sau” và playlist.</li>
+            <li>Chép file XML và các file nhạc sang máy tính.</li>
+            <li>Trong rekordbox trên máy tính: Preferences → Advanced → Database → rekordbox xml, chọn file vừa xuất; mở mục rekordbox xml ở cây bên trái, nhập playlist.</li>
+            <li>Nếu bài báo thiếu file, dùng <b>Auto Relocate</b> và trỏ tới thư mục nhạc trên máy tính.</li>
+          </ol>
+          <div class="note">Bản miễn phí xuất tối đa 10 bài mỗi lần; Pro xuất cả thư viện. File XML không chứa nhạc.</div>
+
+          <h3 id="hd-su-co">10. Xử lý sự cố</h3>
+          <div class="tbl"><table>
+            <tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+            <tr><td>Xoay đĩa, bấm CUE mà tiếng đi sau tay</td><td>Do Bluetooth trễ. Chọn ngõ ra Bàn DJ và dùng loa/tai nghe có dây</td></tr>
+            <tr><td>Có tiếng rè lạ dù không vặn CFX</td><td>Smart CFX đang bật và núm CFX lệch tâm. Trả núm về giữa hoặc bấm MASTER để tắt</td></tr>
+            <tr><td>CUE tai nghe / MASTER lại đổi bài</td><td>CUSTOM đang bật: bấm hai SHIFT trong 1 giây để tắt</td></tr>
+            <tr><td>Bài trên Drive không nạp được</td><td>Mất mạng. Bài đang trên deck vẫn phát; đi diễn nên có sẵn nhạc trong máy</td></tr>
+            <tr><td>START B đặt sai chỗ</td><td>App nhận sai DROP: giữ lâu ô BPM → Đặt DROP tại vị trí đang phát</td></tr>
+            <tr><td>Vài tiếng lách tách vài giây đầu</td><td>App đang dò bộ đệm âm thanh nhỏ nhất; tự hết sau vài giây</td></tr>
+            <tr><td>Một phím trên bàn không ăn</td><td>Đèn MIDI nháy trắng mà app không phản ứng: báo người bán phím đã bấm. Đèn không nháy: cắm lại cáp</td></tr>
+            <tr><td>Đã thanh toán mà chưa lên Pro</td><td>Bấm Nâng cấp Pro → Cập nhật gói khi có mạng; kiểm tra đúng số điện thoại đã gửi người bán</td></tr>
+          </table></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hoi-dap">
+    <div class="wrap">
+      <h2>Hỏi đáp</h2>
+      <details><summary>Không có bàn FLX2 thì dùng được không?</summary><p>Được: mọi nút đều có trên màn hình (PLAY, CUE, SYNC, pad, mixer, crossfader). Bàn FLX2 giúp chơi bằng tay thật và đĩa jog.</p></details>
+      <details><summary>Đổi điện thoại thì có mất gói Pro không?</summary><p>Không. Gói gắn với số điện thoại: cài app trên máy mới, nhập đúng số cũ, bấm Cập nhật gói.</p></details>
+      <details><summary>App có gửi nhạc của tôi đi đâu không?</summary><p>Không. Phân tích và tách lời chạy ngay trên điện thoại. Nhạc trên Google Drive chỉ được tải tạm về máy của bạn để phân tích và phát.</p></details>
+      <details><summary>Có bản iPhone không?</summary><p>Chưa. Hiện chỉ có Android 10 trở lên, chip 64-bit.</p></details>
+      <details><summary>Gia hạn sớm có bị mất ngày còn lại không?</summary><p>Không. Thời gian mới được cộng nối tiếp vào hạn cũ.</p></details>
+    </div>
+  </section>
+
+  <section id="rieng-tu">
+    <div class="wrap">
+      <h2>Chính sách quyền riêng tư</h2>
+      <p class="intro">Tóm tắt dữ liệu Vecobox DJ thu thập, theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
+      <ul>
+        <li><b>Dữ liệu thu thập:</b> số điện thoại bạn tự nhập, ngày dùng đầu và gần nhất, phiên bản app, tên mẫu điện thoại, gói và ngày hết hạn.</li>
+        <li><b>Mục đích:</b> duy nhất để quản lý gói Pro (kích hoạt, gia hạn, hỗ trợ). Không dùng để quảng cáo, không bán hay chia sẻ cho bên thứ ba.</li>
+        <li><b>Không thu thập:</b> nhạc, danh sách bài, bản ghi âm, danh bạ, vị trí.</li>
+        <li><b>Quyền của bạn:</b> nhắn người bán qua Zalo 0868 726 265 để xem, sửa hoặc xoá dữ liệu của mình. Không nhập số điện thoại thì app vẫn dùng được bản miễn phí.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Vecobox DJ</b> · Người bán: Kiều Xuân Thoại · Zalo <a href="https://zalo.me/0868726265" target="_blank" rel="noopener">0868 726 265</a> · <a href="https://m.me/thoai.kieu.79" target="_blank" rel="noopener">Facebook</a></p>
+    <p>Vecobox DJ là phần mềm độc lập, không liên kết hay được bảo trợ bởi AlphaTheta Corporation. DDJ-FLX2 và rekordbox là nhãn hiệu của AlphaTheta Corporation; tên được dùng chỉ để mô tả khả năng tương thích.</p>
+  </div>
+</footer>
+
+</body>
+</html>
