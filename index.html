@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vecobox DJ · App DJ trên Android cho bàn DDJ-FLX2</title>
-<meta name="description" content="Vecobox DJ: app DJ trên điện thoại Android, điều khiển bằng bàn DDJ-FLX2. Auto Mix, Super Smart Fader, tự tắt vocal trùng, nhạc từ Google Drive, xuất rekordbox XML.">
+<title>Vecobox DJ · App DJ trên Android cho bàn DDJ-FLX2 và DDJ-200</title>
+<meta name="description" content="Vecobox DJ: app DJ trên điện thoại Android, điều khiển bằng bàn DDJ-FLX2 hoặc DDJ-200. Auto Mix, Super Smart Fader, tự tắt vocal trùng, nhạc từ Google Drive, xuất rekordbox XML.">
 <style>
   :root {
     --bg: #0b0c10;
@@ -28,7 +28,7 @@
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   a { color: var(--acc); }
-  img { max-width: 100%; display: block; }
+  img { max-width: 100%; height: auto; display: block; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
   /* thanh trên */
@@ -59,7 +59,7 @@
   .btn.primary:hover { filter: brightness(1.08); }
 
   /* mở đầu */
-  .hero { padding: 72px 0 40px; }
+  .hero { padding: 72px 20px 40px; }
   .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; }
   .hero h1 span { color: var(--acc); }
   .hero p.lead { font-size: 19px; color: var(--sub); max-width: 680px; margin: 0 0 28px; }
@@ -113,6 +113,7 @@
   .toc a { display: block; color: var(--sub); text-decoration: none; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); }
   .toc a:hover { color: var(--text); border-left-color: var(--acc); }
   @media (max-width: 900px) { .guide { grid-template-columns: 1fr; } .toc { position: static; } }
+  .guide > * { min-width: 0; }
   .guide article h3:first-child { margin-top: 0; }
   .guide article h3 { padding-top: 10px; scroll-margin-top: 80px; }
   .guide ul, .guide ol { padding-left: 22px; }
@@ -125,6 +126,7 @@
   th { background: var(--panel2); color: var(--sub); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
   tr:last-child td { border-bottom: 0; }
   td:first-child { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 600px) { .hero { padding-top: 40px; } th, td { padding: 8px 10px; } td:first-child { white-space: normal; min-width: 92px; } }
   .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   .tag.new { background: rgba(255, 162, 0, .18); color: var(--acc); }
   .tag.chg { background: rgba(44, 158, 255, .18); color: var(--blue); }
@@ -175,14 +177,14 @@
 
 <main>
   <div class="hero wrap">
-    <h1>Mix nhạc bằng <span>điện thoại</span><br>và bàn DDJ-FLX2</h1>
-    <p class="lead">Vecobox DJ biến điện thoại Android thành phần mềm DJ hai deck: cắm bàn FLX2 vào là chơi, tự tính điểm chuyển bài, tự mix trọn playlist, tự tắt lời bị chồng khi chuyển bài.</p>
+    <h1>Mix nhạc bằng <span>điện thoại</span><br>và bàn DDJ-FLX2, DDJ-200</h1>
+    <p class="lead">Vecobox DJ biến điện thoại Android thành phần mềm DJ hai deck: nối bàn FLX2 hoặc DDJ-200 vào là chơi, tự tính điểm chuyển bài, tự mix trọn playlist, tự tắt lời bị chồng khi chuyển bài.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk">⬇ Tải APK cho Android</a>
       <a class="btn" href="#huong-dan">Xem hướng dẫn</a>
     </div>
-    <div class="meta">Phiên bản 0.4 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
-    <div class="shot"><img src="img/main.jpg?v=2" alt="Màn hình chính Vecobox DJ: hai deck, sóng nhạc, mixer và 8 pad mỗi bên" width="1400" height="627"></div>
+    <div class="meta">Phiên bản 0.5 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
+    <div class="shot"><img src="img/main.jpg?v=3" alt="Màn hình chính Vecobox DJ: hai deck, sóng nhạc, mixer và 8 pad mỗi bên" width="1400" height="630"></div>
   </div>
 
   <section id="noi-bat" class="highlight">
@@ -201,21 +203,21 @@
   <section id="video">
     <div class="wrap">
       <h2>Xem thử 1 phút</h2>
-      <p class="intro">Thêm nhạc → phân tích → bấm PLAY ở mốc START, hai bài tự khớp. Kể cả bỏ lỡ, mốc kế tiếp vẫn hiện ra.</p>
+      <p class="intro">Nạp hai bài, bấm PLAY bài đầu. Tới mốc START B, Auto Mix tự phát bài sau, khớp phách, kéo crossfader rồi nạp sẵn bài kế.</p>
       <div class="videowrap">
-        <video controls playsinline preload="none" poster="img/main.jpg?v=2">
+        <video controls playsinline preload="metadata" poster="img/video.jpg">
           <source src="video/demo.mp4" type="video/mp4">
           Trình duyệt của bạn không phát được video.
         </video>
       </div>
-      <p class="videonote">Video demo thao tác thật trên điện thoại.</p>
+      <p class="videonote">Quay màn hình app thật, dài 73 giây, có phụ đề, không có tiếng. Không xem được thì <a href="video/demo.mp4">mở video ở đây</a>.</p>
     </div>
   </section>
 
   <section id="tinh-nang">
     <div class="wrap">
       <h2>Tính năng</h2>
-      <p class="intro">Mọi phím trên DDJ-FLX2 chạy như hướng dẫn của bàn; Vecobox DJ thêm các trợ thủ để chuyển bài mượt mà không cần nhiều năm tập.</p>
+      <p class="intro">Các phím trên DDJ-FLX2 và DDJ-200 chạy như hướng dẫn của bàn; Vecobox DJ thêm các trợ thủ để chuyển bài mượt mà không cần nhiều năm tập.</p>
       <div class="grid">
         <div class="card"><div class="ic">⟲</div><h3>Auto Mix</h3><p>Phát bài đầu, app tự chuyển hết playlist: đúng phách, kéo crossfader, đổi bass, nạp bài kế.</p></div>
         <div class="card"><div class="ic">⇅</div><h3>Super Smart Fader</h3><p>Chỉ cần đẩy volume bài mới lên, app tự khớp tempo, phách và đổi bass theo bài to hơn.</p></div>
@@ -223,12 +225,15 @@
         <div class="card"><div class="ic">▶</div><h3>Mốc START B</h3><p>App tính sẵn lúc cho bài mới vào để DROP nổ đúng khi bài cũ hết nhạc; lệch khoảng 3 ms.</p></div>
         <div class="card"><div class="ic">☁</div><h3>Nhạc từ Google Drive</h3><p>Chọn thư mục trên Drive, app phân tích BPM, tông, DROP mà không chép nhạc vào máy.</p></div>
         <div class="card"><div class="ic">≡</div><h3>Tạo playlist thông minh</h3><p>Xếp bài để mỗi lần chuyển lệch tempo dưới 3% và hợp tông (Camelot).</p></div>
-        <div class="card"><div class="ic">📶</div><h3>Nối FLX2 không dây</h3><p>Kết nối bàn qua Bluetooth MIDI, không cần cáp; chọn loa phát ngay trong Cài đặt.</p></div>
+        <div class="card"><div class="ic">📶</div><h3>Nối bàn không dây</h3><p>Kết nối FLX2 hoặc DDJ-200 qua Bluetooth MIDI, không cần cáp; chọn loa phát ngay trong Cài đặt.</p></div>
         <div class="card"><div class="ic">🎯</div><h3>Auto Match</h3><p>Bấm PLAY deck vào bị lệch phách, app tự khớp tempo và phách ngay với deck đang phát.</p></div>
         <div class="card"><div class="ic">◉</div><h3>Chọn bài ngay trên bàn</h3><p>Bấm hai SHIFT: nút CUE tai nghe chọn bài, MASTER nạp bài; không cần chạm màn hình.</p></div>
-        <div class="card"><div class="ic">✦</div><h3>Hot cue, Pad FX, Loop, Sampler</h3><p>8 pad mỗi deck, hiệu ứng pad 2 bank thường + bank PRO (GATE, PHASER, REVERSE, AUTO-FILTER, PING-PONG), Smart CFX 5 preset, sampler thay được.</p></div>
-        <div class="card"><div class="ic">●</div><h3>Ghi âm buổi diễn</h3><p>Ghi cả set ra file: bản miễn phí AAC 128 kbps, bản Pro WAV gốc không nén.</p></div>
+        <div class="card"><div class="ic">✦</div><h3>Hot cue, Pad FX, Loop, Sampler</h3><p>8 pad mỗi deck, hiệu ứng pad 2 bank thường + bank PRO (GATE, PHASER, REVERSE, AUTO-FILTER, PING-PONG), Smart CFX 5 preset, sampler thay được. Hot cue được nhớ theo từng bài.</p></div>
+        <div class="card"><div class="ic">●</div><h3>Ghi âm buổi diễn</h3><p>Ghi cả set ra file: bản miễn phí AAC 128 kbps, bản Pro WAV gốc không nén. App bị tắt giữa chừng thì lần mở sau tự khôi phục.</p></div>
         <div class="card"><div class="ic">⇪</div><h3>Xuất sang rekordbox</h3><p>Xuất file XML gồm BPM, tông, beatgrid, cue INTRO/DROP/OUTRO và điểm chuyển bài.</p></div>
+        <div class="card"><div class="ic">♩</div><h3>Sửa BPM và beatgrid</h3><p>App nhận sai nhịp thì sửa ngay trên màn hình: ÷2, ×2, dời phách từng 2 ms, đặt lại DROP; app nhớ theo bài.</p></div>
+        <div class="card"><div class="ic">🕘</div><h3>Lịch sử buổi diễn</h3><p>Tự ghi các bài đã chơi theo từng buổi, chia sẻ danh sách qua Zalo, Facebook chỉ với một nút.</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>Chạy khi tắt màn hình</h3><p>Rời app hoặc khoá máy, nhạc và ghi âm vẫn chạy; dừng/phát ngay trên thông báo.</p></div>
       </div>
     </div>
   </section>
@@ -256,7 +261,7 @@
         <a class="btn primary" href="https://zalo.me/0868726265" target="_blank" rel="noopener">Nhắn Zalo</a>
         <a class="btn" href="https://m.me/thoai.kieu.79" target="_blank" rel="noopener">Nhắn Facebook</a>
       </div>
-      <p class="free">Gói gắn với số điện thoại, không gắn với máy: đổi điện thoại chỉ cần cài app và nhập lại đúng số. Gia hạn sớm được cộng nối tiếp vào hạn cũ.</p>
+      <p class="free">Mỗi số điện thoại dùng gói Pro được trên 2 máy. Cần đổi sang máy thứ ba thì nhắn người bán gỡ máy cũ. Gia hạn sớm được cộng nối tiếp vào hạn cũ.</p>
     </div>
   </section>
 
@@ -286,7 +291,7 @@
           <a href="#hd-thu-vien">4. Thư viện và playlist</a>
           <a href="#hd-chuyen-bai">5. Chuyển bài</a>
           <a href="#hd-pad">6. Pad: Hot cue, FX, Loop, Sampler</a>
-          <a href="#hd-phim">7. Phím trên DDJ-FLX2</a>
+          <a href="#hd-phim">7. Phím trên FLX2 và DDJ-200</a>
           <a href="#hd-cai-dat">8. Cài đặt</a>
           <a href="#hd-rekordbox">9. Xuất sang rekordbox</a>
           <a href="#hd-su-co">10. Xử lý sự cố</a>
@@ -297,36 +302,39 @@
           <div class="tbl"><table>
             <tr><th>Thiết bị</th><th>Ghi chú</th></tr>
             <tr><td>Điện thoại Android</td><td>Android 10+, dùng màn hình ngang</td></tr>
-            <tr><td>Bàn DDJ-FLX2</td><td>Cắm vào điện thoại bằng cáp USB-C</td></tr>
+            <tr><td>Bàn DDJ-FLX2 hoặc DDJ-200</td><td>Nối bằng cáp USB hoặc Bluetooth. DDJ-200 không có cổng âm thanh: nhạc phát từ điện thoại</td></tr>
             <tr><td>Loa hoặc tai nghe</td><td>Bluetooth (tiện, nhưng trễ 350–700 ms) hoặc có dây cắm vào bàn (gần như không trễ)</td></tr>
             <tr><td>Nhạc</td><td>MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, AIFF; trong máy hoặc trên Google Drive</td></tr>
           </table></div>
           <p><b>Luồng dùng cơ bản:</b></p>
           <ol>
-            <li>Cắm FLX2 vào điện thoại, mở Vecobox DJ.</li>
+            <li>Nối bàn với điện thoại, mở Vecobox DJ. Lần đầu mở app có hướng dẫn 4 bước (xem lại trong ⚙ Cài đặt → Trợ giúp).</li>
             <li>Chọn ngõ ra âm thanh trong ⚙ Cài đặt.</li>
             <li>Mở Thư viện, thêm thư mục nhạc, đợi phân tích xong, bấm <b>Tạo playlist</b>.</li>
-            <li>Nạp bài lên deck 1 và deck 2, chơi bằng bàn FLX2.</li>
+            <li>Nạp bài lên deck 1 và deck 2, chơi bằng bàn DJ hoặc nút trên màn hình.</li>
             <li>Chuyển bài theo mốc START B, hoặc bật <b>Auto Mix</b> để app tự chuyển.</li>
           </ol>
 
           <h3 id="hd-ket-noi">2. Kết nối lần đầu</h3>
-          <p><b>Qua cáp USB-C:</b></p>
+          <p><b>Qua cáp USB:</b></p>
           <ol>
-            <li>Cắm FLX2 vào điện thoại. Android hỏi mở bằng Vecobox DJ thì chọn <b>Luôn luôn</b>.</li>
+            <li>Cắm bàn vào điện thoại. Android hỏi mở bằng Vecobox DJ thì chọn <b>Luôn luôn</b>.</li>
             <li>Kiểm tra đèn MIDI dưới nút đĩa ở giữa màn hình: chấm xanh lá là đã kết nối, xám là chưa, nháy trắng là đang nhận tín hiệu từ bàn.</li>
           </ol>
           <p><b>Không dây qua Bluetooth MIDI</b> (khi không muốn cắm cáp — bàn cần cấp nguồn bằng sạc/pin dự phòng):</p>
           <ol>
-            <li>Bật nguồn FLX2, để đèn Bluetooth MIDI trên bàn nhấp nháy; bật Bluetooth điện thoại.</li>
-            <li>Vào <b>⚙ Cài đặt → Kết nối controller</b>, gạt <b>Kết nối Bluetooth</b> — app tự tìm và nối FLX2.</li>
+            <li>Bật nguồn bàn, đèn Bluetooth MIDI nhấp nháy là đang chờ kết nối; bật Bluetooth điện thoại.</li>
+            <li>Vào <b>⚙ Cài đặt → Kết nối controller</b>, gạt <b>Kết nối Bluetooth</b>, rồi chọn bàn trong danh sách. App chỉ tìm DDJ-FLX2 và DDJ-200, không hiện tai nghe hay loa. Không cần cấp quyền vị trí.</li>
+            <li>Đèn Bluetooth trên bàn sáng đứng yên là đã nối. App tự chọn đúng loại bàn; muốn đổi tay thì bấm ở mục <b>Loại bàn DJ</b>.</li>
+            <li>Không thấy bàn: giữ cùng lúc 2 nút <kbd>BEAT SYNC</kbd> (deck 1 và deck 2) hơn 1 giây để reset Bluetooth, đèn nhấp nháy lại thì quét lại. Nút <b>?</b> cạnh công tắc có nhắc cách này.</li>
             <li>Bluetooth chỉ truyền điều khiển, không truyền âm thanh; âm thanh ra từ điện thoại (độ trễ ~300–400 ms). Muốn phản hồi tức thì (scratch) thì dùng cáp + loa có dây.</li>
           </ol>
+          <div class="note">App dùng một bàn mỗi lúc. Đang nối Bluetooth mà tắt đi, nếu còn bàn cắm USB thì app tự chuyển sang bàn đó.</div>
           <p>Rồi vào <b>⚙ Cài đặt → Ngõ ra âm thanh</b> chọn nơi phát nhạc.</p>
           <div class="tbl"><table>
             <tr><th>Ngõ ra</th><th>Phát ra đâu</th><th>Độ trễ</th><th>Dùng khi</th></tr>
             <tr><td>Điện thoại / Bluetooth<br><span class="tag orig">mặc định</span></td><td>Loa Bluetooth đang kết nối; không có thì tai nghe dây rồi loa điện thoại</td><td>Khoảng 380–400 ms với loa/tai nghe Bluetooth phổ biến</td><td>Tập, mix chuyển bài, phát nhạc nền với Auto Mix</td></tr>
-            <tr><td>Bàn DJ (FLX2)</td><td>Cổng MASTER sau bàn; tai nghe cắm vào bàn để nghe trước</td><td>Khoảng 15–30 ms</td><td>Scratch, nghe trước bài sắp vào</td></tr>
+            <tr><td>Bàn DJ (chỉ FLX2, cắm cáp)</td><td>Cổng MASTER sau bàn; tai nghe cắm vào bàn để nghe trước</td><td>Khoảng 15–30 ms</td><td>Scratch, nghe trước bài sắp vào</td></tr>
           </table></div>
           <div class="note">Ngõ ra đang dùng hiện ở đầu màn Cài đặt (ví dụ “🔊 Loa điện thoại”). Khi phát qua Bluetooth, sóng nhạc tự lùi đúng bằng độ trễ để khớp với tiếng đang nghe; muốn scratch thì nên dùng ngõ ra Bàn DJ.</div>
 
@@ -336,17 +344,17 @@
             <tr><th>Vùng</th><th>Tác dụng</th></tr>
             <tr><td>Ảnh bìa, tên bài, thời gian còn lại</td><td>Chạm tên bài để mở thư viện nạp bài cho deck đó</td></tr>
             <tr><td>Thanh tổng quan cả bài</td><td>Kim phát chạy từ trái sang phải; vạch START B, DROP, hot cue hiện ở đây</td></tr>
-            <tr><td>Nút đĩa + đèn MIDI</td><td>Mở thư viện; đèn báo kết nối FLX2</td></tr>
-            <tr><td>Ô BPM</td><td>BPM sau chỉnh tempo, % tempo, tông Camelot. Giữ lâu để sửa DROP</td></tr>
+            <tr><td>Nút đĩa + đèn MIDI</td><td>Mở thư viện; đèn báo kết nối bàn DJ</td></tr>
+            <tr><td>Ô BPM</td><td>BPM sau chỉnh tempo, % tempo, tông Camelot. Giữ lâu để sửa BPM, phách và DROP</td></tr>
             <tr><td>Ô dải tempo</td><td>Chạm để đổi ±6 / ±10 / ±16 / ±25 / WIDE</td></tr>
             <tr><td>SYNC</td><td>Khớp tempo và phách với deck kia; chữ vàng là đang bật</td></tr>
-            <tr><td>REC</td><td>Ghi âm cả buổi vào thư mục Music</td></tr>
+            <tr><td>REC</td><td>Ghi âm cả buổi vào thư mục Music/Vecobox DJ; app bị tắt giữa chừng thì lần mở sau tự lưu nốt</td></tr>
             <tr><td>⚙</td><td>Mở Cài đặt</td></tr>
             <tr><td>Dòng chữ vàng</td><td>Thứ tự bài trong playlist (ví dụ 9/80) và tên bài, chạy chữ khi dài</td></tr>
             <tr><td>CFX, HOT CUE, PAD FX, LOOP, SAMPLER</td><td>Cột bên: loại hiệu ứng núm CFX và chế độ của 8 pad</td></tr>
             <tr><td>Sóng nhạc</td><td>Kim phát ở giữa; chụm/mở hai ngón để thu/phóng (1,5–40 giây, mặc định 3,5 giây; app nhớ mức bạn chỉnh); kéo một ngón để scratch</td></tr>
             <tr><td>Mixer</td><td>HI / MID / LOW / CFX mỗi kênh, fader kênh có đồng hồ mức, crossfader ở giữa</td></tr>
-            <tr><td>PLAY, CUE, 8 pad A–H</td><td>Hàng dưới cùng, như trên bàn FLX2; EDIT để xoá hot cue bằng cách chạm pad</td></tr>
+            <tr><td>PLAY, CUE, 8 pad A–H</td><td>Hàng dưới cùng, như trên bàn DJ; EDIT để xoá hot cue bằng cách chạm pad</td></tr>
           </table></div>
           <p><b>Dấu trên sóng nhạc:</b></p>
           <ul>
@@ -360,7 +368,7 @@
 
           <h3 id="hd-thu-vien">4. Thư viện và playlist</h3>
           <figure>
-            <img src="img/library.jpg" alt="Thư viện: danh sách bài kèm BPM, tông, thời lượng và nút nạp deck 1, deck 2" width="1400" height="627" loading="lazy">
+            <img src="img/library.jpg?v=3" alt="Thư viện: danh sách bài kèm BPM, tông, thời lượng và nút nạp deck 1, deck 2" width="1400" height="630" loading="lazy">
             <figcaption>Thư viện: mỗi dòng có BPM, tông Camelot, thời lượng và nút nạp vào deck 1 (xanh) hoặc deck 2 (cam).</figcaption>
           </figure>
           <div class="tbl"><table>
@@ -370,6 +378,8 @@
             <tr><td>📁 Tên playlist ▾</td><td>Chọn playlist; đây là playlist mà CUSTOM và Auto Mix dùng</td></tr>
             <tr><td>+ Thư mục</td><td>Chọn thư mục nhạc trong máy hoặc trên Google Drive; quét cả thư mục con</td></tr>
             <tr><td>+ File</td><td>Thêm lẻ từng file</td></tr>
+            <tr><td>Sắp xếp</td><td>Theo BPM, tông, tên bài hoặc nghệ sĩ; “Mặc định” là đúng thứ tự playlist</td></tr>
+            <tr><td>Lịch sử</td><td>Bài đã phát ra loa từ 30 giây, gom theo buổi; bấm <b>Chia sẻ</b> để gửi danh sách bài</td></tr>
             <tr><td>Xuất rekordbox</td><td>Xuất file XML để mở trong rekordbox (mục 9)</td></tr>
             <tr><td>1 / 2</td><td>Nạp bài vào deck 1 / deck 2 (deck đang phát thì không nạp được)</td></tr>
           </table></div>
@@ -394,12 +404,17 @@
             <li>Trên sóng của A hiện dải xanh và chữ START B. Tới vạch đó, bấm PLAY deck B (đã bật SYNC).</li>
             <li>Nạp nhầm bài, đổi bài hoặc để A chạy quá mốc: app tự tính lại.</li>
           </ol>
-          <h4>Sửa DROP khi app nhận sai</h4>
-          <p>Giữ lâu ô BPM của deck đó để mở menu:</p>
+          <h4>Sửa BPM, phách và DROP khi app nhận sai</h4>
+          <p>Giữ lâu ô BPM của deck đó để mở bảng sửa. Sóng nhạc vẫn hiện để bạn canh vạch nhịp, thay đổi có tác dụng ngay và được nhớ theo bài.</p>
+          <figure>
+            <img src="img/grid.jpg" alt="Bảng sửa BPM, phách và DROP nằm dưới sóng nhạc" width="1400" height="630" loading="lazy">
+            <figcaption>Bảng sửa nhịp của deck 1.</figcaption>
+          </figure>
           <ul>
-            <li><b>Đặt DROP tại vị trí đang phát</b>: nghe tới đúng đoạn drop rồi bấm; app làm tròn vào ô nhịp gần nhất.</li>
-            <li><b>DROP sớm hơn / muộn hơn 8 ô nhịp</b>: nhảy sang câu nhạc trước hoặc sau.</li>
-            <li><b>DROP tự động</b>: bỏ chỉnh tay.</li>
+            <li><b>BPM</b>: ÷2 hoặc ×2 khi app nhận nhầm gấp đôi / một nửa; chỉnh từng 0.1, 0.01 hoặc nhập số.</li>
+            <li><b>PHÁCH</b>: dời vạch nhịp từng 2 ms, 10 ms hoặc 1 phách. <b>Phách 1 ở đây</b>: đặt đầu ô nhịp tại vị trí đang nghe.</li>
+            <li><b>DROP</b>: <b>DROP ở đây</b> đặt tại đoạn đang nghe (làm tròn vào ô nhịp gần nhất), hoặc dời từng 8 ô nhịp.</li>
+            <li><b>Tự động</b>: bỏ mọi chỉnh tay, lấy lại kết quả app phân tích.</li>
           </ul>
           <h4>Ba chế độ tự động (⚙ Cài đặt → Chuyển bài)</h4>
           <div class="tbl"><table>
@@ -411,12 +426,14 @@
             <tr><td>Tự chọn bài tiếp theo</td><td>Phát một deck, để deck kia trống</td><td>Tự nạp sẵn bài kế trong playlist vào deck trống</td></tr>
           </table></div>
           <div class="note">Tách lời dùng mô hình AI Spleeter chạy ngay trên điện thoại, khoảng 7–8 giây mỗi bài, không gửi nhạc đi đâu. Spleeter có thể còn sót chút lời.</div>
+          <h4>Rời app hoặc tắt màn hình</h4>
+          <p>Nhạc, Auto Mix và ghi âm vẫn chạy. Thông báo Vecobox DJ có nút dừng/phát. Vuốt app khỏi danh sách gần đây là tắt hẳn. Nút trên loa hay tai nghe Bluetooth không điều khiển app, để lỡ tay không làm tắt nhạc.</p>
 
           <h3 id="hd-pad">6. Pad: Hot cue, Pad FX, Loop, Sampler</h3>
           <p>Đổi chế độ bằng nút ở cột bên màn hình, hoặc <kbd>SHIFT</kbd> + <kbd>BEAT SYNC</kbd> trên bàn (mỗi lần bấm sang chế độ kế).</p>
           <div class="tbl"><table>
             <tr><th>Chế độ</th><th>Bấm pad</th><th>SHIFT + pad</th></tr>
-            <tr><td>HOT CUE</td><td>Pad trống: đặt hot cue (đang loop thì lưu cả loop). Pad đã đặt: nhảy tới và phát; khi đang dừng thì giữ để nghe thử</td><td>Xoá hot cue</td></tr>
+            <tr><td>HOT CUE</td><td>Pad trống: đặt hot cue (đang loop thì lưu cả loop). Pad đã đặt: nhảy tới và phát; khi đang dừng thì giữ để nghe thử. Hot cue được nhớ theo bài, lần sau nạp lại vẫn còn</td><td>Xoá hot cue</td></tr>
             <tr><td>PAD FX</td><td>Giữ để bật hiệu ứng, nhả để tắt; ECHO, REVERB còn đuôi vang</td><td>—</td></tr>
             <tr><td>LOOP</td><td>Loop 1/32 tới 4 phách; bấm lại cùng pad để thoát</td><td>—</td></tr>
             <tr><td>SAMPLER</td><td>Phát âm của ô; bấm lại thì phát lại từ đầu</td><td>Dừng âm đang phát</td></tr>
@@ -434,7 +451,7 @@
           </table></div>
           <p>Sampler có sẵn 8 âm: AIR HORN, SIREN, LASER, KICK, CLAP, RISER, IMPACT, HAT. Thay bằng file của bạn trong ⚙ Cài đặt → Sampler (chạm ô để chọn file, giữ lâu để về âm có sẵn; tối đa 15 giây mỗi âm).</p>
 
-          <h3 id="hd-phim">7. Phím trên DDJ-FLX2</h3>
+          <h3 id="hd-phim">7. Phím trên DDJ-FLX2 và DDJ-200</h3>
           <p><span class="tag orig">Gốc</span> chạy như hướng dẫn của bàn · <span class="tag new">Mới</span> Vecobox DJ thêm · <span class="tag chg">Đổi</span> Vecobox DJ làm khác.</p>
           <h4>Mỗi deck</h4>
           <div class="tbl"><table>
@@ -452,6 +469,7 @@
             <tr><td>SHIFT × 2</td><td>Bấm cả hai SHIFT trong 1 giây</td><td>Bật/tắt CUSTOM (chọn bài trên bàn)</td><td><span class="tag new">Mới</span></td></tr>
             <tr><td>Pad</td><td>Bấm / SHIFT + bấm</td><td>Theo chế độ pad / xoá hot cue, dừng sampler</td><td><span class="tag orig">Gốc</span></td></tr>
           </table></div>
+          <div class="note"><b>DDJ-200</b> dùng các phím như bảng này, trừ: không có nút SMART FADER; nút TRANSITION FX chưa dùng; CUE tai nghe vẫn bấm được nhưng không nghe trước riêng được vì bàn không có cổng âm thanh.</div>
           <h4>Mixer</h4>
           <div class="tbl"><table>
             <tr><th>Phím</th><th>Thao tác</th><th>Tác dụng</th><th></th></tr>
@@ -470,24 +488,25 @@
 
           <h3 id="hd-cai-dat">8. Cài đặt</h3>
           <figure>
-            <img src="img/settings.jpg" alt="Màn Cài đặt: Chuyển bài, Ngõ ra âm thanh, Chất lượng ghi âm" width="1400" height="541" loading="lazy">
+            <img src="img/settings.jpg?v=3" alt="Màn Cài đặt: Chuyển bài, Ngõ ra âm thanh, Chất lượng ghi âm" width="1400" height="630" loading="lazy">
             <figcaption>Cài đặt: các chế độ chuyển bài, ngõ ra âm thanh và chất lượng ghi âm.</figcaption>
           </figure>
           <div class="tbl"><table>
             <tr><th>Mục</th><th>Tác dụng</th><th>Mặc định</th></tr>
             <tr><td>Tài khoản &amp; Gói<br><span class="tag orig">ở đầu</span></td><td>Số điện thoại và gói đang dùng</td><td>Miễn phí</td></tr>
-            <tr><td>Kết nối controller</td><td>Gạt <b>Kết nối Bluetooth</b> để nối FLX2 không dây</td><td>—</td></tr>
+            <tr><td>Kết nối controller</td><td>Gạt <b>Kết nối Bluetooth</b> để chọn bàn không dây; chọn loại bàn DDJ-FLX2 / DDJ-200</td><td>DDJ-FLX2</td></tr>
             <tr><td>Auto Mix</td><td>App tự chuyển bài trọn playlist</td><td>Bật</td></tr>
             <tr><td>Auto Match</td><td>Bấm PLAY lệch tự khớp phách với deck đang phát</td><td>Tắt</td></tr>
             <tr><td>Tự chọn bài tiếp theo</td><td>Tự nạp bài kế vào deck trống</td><td>Tắt</td></tr>
             <tr><td>Super Smart Fader</td><td>Chỉ cần đẩy volume, app khớp nhịp, đổi bass, tắt lời trùng</td><td>Tắt</td></tr>
             <tr><td>Tự tắt vocal trùng</td><td>Tắt lời một bài khi hai bài cùng hát</td><td>Tắt</td></tr>
-            <tr><td>Ngõ ra âm thanh</td><td>Điện thoại / Bluetooth hoặc Bàn DJ (FLX2)</td><td>Điện thoại</td></tr>
+            <tr><td>Ngõ ra âm thanh</td><td>Điện thoại / Bluetooth hoặc Bàn DJ</td><td>Điện thoại</td></tr>
             <tr><td>Chất lượng ghi âm</td><td>AAC 128 kbps (.m4a) hoặc WAV gốc (Pro)</td><td>AAC</td></tr>
             <tr><td>Custom, Quantize</td><td>Chọn bài trên bàn; hot cue/loop bắt vào phách</td><td>Tắt / Bật</td></tr>
             <tr><td>CUE ở phách đầu</td><td>Nạp bài là đặt sẵn CUE ở phách đầu có tiếng</td><td>Tắt</td></tr>
             <tr><td>Chặn thông báo</td><td>Bật Không làm phiền khi mở app, rời app là trả lại</td><td>Tắt</td></tr>
             <tr><td>Sampler</td><td>Thay 8 âm bằng file của bạn</td><td>Âm có sẵn</td></tr>
+            <tr><td>Trợ giúp</td><td>Phiên bản app, hướng dẫn nhanh 4 bước, mở trang hướng dẫn này</td><td>—</td></tr>
           </table></div>
 
           <h3 id="hd-rekordbox">9. Xuất sang rekordbox</h3>
@@ -506,7 +525,10 @@
             <tr><td>Có tiếng rè lạ dù không vặn CFX</td><td>Smart CFX đang bật và núm CFX lệch tâm. Trả núm về giữa hoặc bấm MASTER để tắt</td></tr>
             <tr><td>CUE tai nghe / MASTER lại đổi bài</td><td>CUSTOM đang bật: bấm hai SHIFT trong 1 giây để tắt</td></tr>
             <tr><td>Bài trên Drive không nạp được</td><td>Mất mạng. Bài đang trên deck vẫn phát; đi diễn nên có sẵn nhạc trong máy</td></tr>
-            <tr><td>START B đặt sai chỗ</td><td>App nhận sai DROP: giữ lâu ô BPM → Đặt DROP tại vị trí đang phát</td></tr>
+            <tr><td>START B đặt sai chỗ</td><td>App nhận sai DROP: giữ lâu ô BPM → <b>DROP ở đây</b></td></tr>
+            <tr><td>Hai bài lệch phách dù đã SYNC</td><td>App nhận sai BPM hoặc phách: giữ lâu ô BPM để sửa</td></tr>
+            <tr><td>Bluetooth không thấy bàn</td><td>Bàn có thể đang nối với máy khác: giữ 2 nút BEAT SYNC hơn 1 giây để reset, đèn nhấp nháy thì quét lại</td></tr>
+            <tr><td>Báo “đã dùng đủ số máy cho phép”</td><td>Số này đã dùng Pro trên 2 máy: nhắn người bán gỡ máy cũ, rồi bấm Cập nhật gói</td></tr>
             <tr><td>Vài tiếng lách tách vài giây đầu</td><td>App đang dò bộ đệm âm thanh nhỏ nhất; tự hết sau vài giây</td></tr>
             <tr><td>Một phím trên bàn không ăn</td><td>Đèn MIDI nháy trắng mà app không phản ứng: báo người bán phím đã bấm. Đèn không nháy: cắm lại cáp</td></tr>
             <tr><td>Đã thanh toán mà chưa lên Pro</td><td>Bấm Nâng cấp Pro → Cập nhật gói khi có mạng; kiểm tra đúng số điện thoại đã gửi người bán</td></tr>
@@ -519,8 +541,9 @@
   <section id="hoi-dap">
     <div class="wrap">
       <h2>Hỏi đáp</h2>
-      <details><summary>Không có bàn FLX2 thì dùng được không?</summary><p>Được: mọi nút đều có trên màn hình (PLAY, CUE, SYNC, pad, mixer, crossfader). Bàn FLX2 giúp chơi bằng tay thật và đĩa jog.</p></details>
-      <details><summary>Đổi điện thoại thì có mất gói Pro không?</summary><p>Không. Gói gắn với số điện thoại: cài app trên máy mới, nhập đúng số cũ, bấm Cập nhật gói.</p></details>
+      <details><summary>Không có bàn DJ thì dùng được không?</summary><p>Được: mọi nút đều có trên màn hình (PLAY, CUE, SYNC, pad, mixer, crossfader). Bàn DJ giúp chơi bằng tay thật và đĩa jog.</p></details>
+      <details><summary>App chạy với bàn nào?</summary><p>DDJ-FLX2 và DDJ-200, qua cáp USB hoặc Bluetooth. Bàn khác chưa được hỗ trợ chính thức.</p></details>
+      <details><summary>Đổi điện thoại thì có mất gói Pro không?</summary><p>Không. Gói gắn với số điện thoại: cài app trên máy mới, nhập đúng số cũ, bấm Cập nhật gói. Mỗi số dùng được trên 2 máy; muốn thêm máy thứ ba thì nhắn người bán gỡ máy cũ.</p></details>
       <details><summary>App có gửi nhạc của tôi đi đâu không?</summary><p>Không. Phân tích và tách lời chạy ngay trên điện thoại. Nhạc trên Google Drive chỉ được tải tạm về máy của bạn để phân tích và phát.</p></details>
       <details><summary>Có bản iPhone không?</summary><p>Chưa. Hiện chỉ có Android 10 trở lên, chip 64-bit.</p></details>
       <details><summary>Gia hạn sớm có bị mất ngày còn lại không?</summary><p>Không. Thời gian mới được cộng nối tiếp vào hạn cũ.</p></details>
@@ -532,7 +555,7 @@
       <h2>Chính sách quyền riêng tư</h2>
       <p class="intro">Tóm tắt dữ liệu Vecobox DJ thu thập, theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
       <ul>
-        <li><b>Dữ liệu thu thập:</b> số điện thoại bạn tự nhập, ngày dùng đầu và gần nhất, phiên bản app, tên mẫu điện thoại, gói và ngày hết hạn.</li>
+        <li><b>Dữ liệu thu thập:</b> số điện thoại bạn tự nhập, ngày dùng đầu và gần nhất, phiên bản app, tên mẫu điện thoại, mã máy rút gọn (để giới hạn 2 máy mỗi số), gói và ngày hết hạn.</li>
         <li><b>Mục đích:</b> duy nhất để quản lý gói Pro (kích hoạt, gia hạn, hỗ trợ). Không dùng để quảng cáo, không bán hay chia sẻ cho bên thứ ba.</li>
         <li><b>Không thu thập:</b> nhạc, danh sách bài, bản ghi âm, danh bạ, vị trí.</li>
         <li><b>Quyền của bạn:</b> nhắn người bán qua Zalo 0868 726 265 để xem, sửa hoặc xoá dữ liệu của mình. Không nhập số điện thoại thì app vẫn dùng được bản miễn phí.</li>
@@ -544,7 +567,7 @@
 <footer>
   <div class="wrap">
     <p><b>Vecobox DJ</b> · Người bán: Kiều Xuân Thoại · Zalo <a href="https://zalo.me/0868726265" target="_blank" rel="noopener">0868 726 265</a> · <a href="https://m.me/thoai.kieu.79" target="_blank" rel="noopener">Facebook</a></p>
-    <p>Vecobox DJ là phần mềm độc lập, không liên kết hay được bảo trợ bởi AlphaTheta Corporation. DDJ-FLX2 và rekordbox là nhãn hiệu của AlphaTheta Corporation; tên được dùng chỉ để mô tả khả năng tương thích.</p>
+    <p>Vecobox DJ là phần mềm độc lập, không liên kết hay được bảo trợ bởi AlphaTheta Corporation. DDJ-FLX2, DDJ-200 và rekordbox là nhãn hiệu của AlphaTheta Corporation; tên được dùng chỉ để mô tả khả năng tương thích.</p>
   </div>
 </footer>
 

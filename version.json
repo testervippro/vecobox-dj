@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "0.4",
+  "versionCode": 5,
+  "versionName": "0.5",
   "minVersionCode": 2,
-  "apk": "https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk",
-  "notes": "Nối FLX2 không dây qua Bluetooth MIDI; bank PAD FX PRO (GATE, PHASER, REVERSE, AUTO-FILTER, PING-PONG); Auto Match; Tự chọn bài tiếp theo; Tài khoản lên đầu Cài đặt; sửa pad nhận đúng mọi chế độ bàn."
+  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5/vecobox-dj.apk",
+  "notes": "Hỗ trợ DDJ-200; chọn bàn khi nối Bluetooth; nhớ hot cue theo bài; sửa BPM và beatgrid; sắp xếp thư viện; lịch sử bài đã chơi; nhạc và ghi âm chạy tiếp khi tắt màn hình; tự khôi phục bản ghi âm; Pro dùng trên 2 máy mỗi số điện thoại."
 }
