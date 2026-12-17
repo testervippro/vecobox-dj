@@ -138,6 +138,20 @@
   summary { cursor: pointer; font-weight: 700; }
   details p { color: var(--sub); margin: 10px 0 0; }
 
+  /* mục nổi bật */
+  .highlight { background: linear-gradient(135deg, rgba(255,162,0,.16), rgba(255,120,44,.10)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .highlight .wrap { padding: 56px 20px; }
+  .highlight h2 { font-size: 30px; margin: 0 0 6px; }
+  .highlight .tagline { color: var(--acc); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+  .hl-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); margin-top: 24px; }
+  .hl-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .hl-card .big { font-size: 30px; }
+  .hl-card h3 { margin: 10px 0 6px; font-size: 18px; }
+  .hl-card p { margin: 0; color: var(--sub); font-size: 15px; }
+  .videowrap { max-width: 900px; margin: 24px auto 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .videowrap video { width: 100%; display: block; }
+  .videonote { color: var(--sub); font-size: 14px; text-align: center; margin-top: 12px; }
+
   footer { border-top: 1px solid var(--line); padding: 36px 0 60px; color: var(--sub); font-size: 14px; }
   footer p { margin: 6px 0; }
 </style>
@@ -148,6 +162,8 @@
   <div class="wrap">
     <a class="brand" href="#"><span class="logo"></span>Vecobox DJ</a>
     <nav>
+      <a href="#noi-bat">Nổi bật</a>
+      <a href="#video">Video</a>
       <a href="#tinh-nang">Tính năng</a>
       <a href="#gia">Bảng giá</a>
       <a href="#cai-dat-app">Cài đặt app</a>
@@ -165,9 +181,36 @@
       <a class="btn primary" href="https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk">⬇ Tải APK cho Android</a>
       <a class="btn" href="#huong-dan">Xem hướng dẫn</a>
     </div>
-    <div class="meta">Phiên bản 0.2 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
+    <div class="meta">Phiên bản 0.4 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
     <div class="shot"><img src="img/main.jpg?v=2" alt="Màn hình chính Vecobox DJ: hai deck, sóng nhạc, mixer và 8 pad mỗi bên" width="1400" height="627"></div>
   </div>
+
+  <section id="noi-bat" class="highlight">
+    <div class="wrap">
+      <div class="tagline">Điểm làm nên khác biệt</div>
+      <h2>Phân tích &amp; chuyển bài — dễ đến mức không cần nghĩ</h2>
+      <p class="intro">Vecobox DJ tự lo phần khó nhất của việc mix: biết <b>khi nào</b> cho bài mới vào để hai bài khớp nhau. Bạn chỉ việc bấm PLAY đúng lúc, hoặc để app làm luôn.</p>
+      <div class="hl-cards">
+        <div class="hl-card"><div class="big">⚡</div><h3>Phân tích tự động</h3><p>Thêm nhạc vào là app tự tính BPM, tông, beatgrid và các điểm INTRO / DROP / BREAK / OUTRO. Không phải kẻ beatgrid hay đặt cue bằng tay.</p></div>
+        <div class="hl-card"><div class="big">🎯</div><h3>Mốc START siêu dễ</h3><p>App tính sẵn mốc <b>START B</b> trên sóng nhạc sao cho DROP của bài mới nổ đúng lúc bài đang phát hết nhạc. Tới vạch, bấm PLAY là khớp — không cần canh bằng tai.</p></div>
+        <div class="hl-card"><div class="big">🔄</div><h3>Lỡ hay quên vẫn không sao</h3><p>Nếu bạn bấm trễ, đổi bài khác, hay để bài chạy quá mốc, app <b>tự tính lại mốc START kế tiếp</b> ngay. Không bao giờ bị "hụt" điểm vào bài.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="wrap">
+      <h2>Xem thử 1 phút</h2>
+      <p class="intro">Thêm nhạc → phân tích → bấm PLAY ở mốc START, hai bài tự khớp. Kể cả bỏ lỡ, mốc kế tiếp vẫn hiện ra.</p>
+      <div class="videowrap">
+        <video controls playsinline preload="none" poster="img/main.jpg?v=2">
+          <source src="video/demo.mp4" type="video/mp4">
+          Trình duyệt của bạn không phát được video.
+        </video>
+      </div>
+      <p class="videonote">Video demo thao tác thật trên điện thoại.</p>
+    </div>
+  </section>
 
   <section id="tinh-nang">
     <div class="wrap">
@@ -180,8 +223,10 @@
         <div class="card"><div class="ic">▶</div><h3>Mốc START B</h3><p>App tính sẵn lúc cho bài mới vào để DROP nổ đúng khi bài cũ hết nhạc; lệch khoảng 3 ms.</p></div>
         <div class="card"><div class="ic">☁</div><h3>Nhạc từ Google Drive</h3><p>Chọn thư mục trên Drive, app phân tích BPM, tông, DROP mà không chép nhạc vào máy.</p></div>
         <div class="card"><div class="ic">≡</div><h3>Tạo playlist thông minh</h3><p>Xếp bài để mỗi lần chuyển lệch tempo dưới 3% và hợp tông (Camelot).</p></div>
+        <div class="card"><div class="ic">📶</div><h3>Nối FLX2 không dây</h3><p>Kết nối bàn qua Bluetooth MIDI, không cần cáp; chọn loa phát ngay trong Cài đặt.</p></div>
+        <div class="card"><div class="ic">🎯</div><h3>Auto Match</h3><p>Bấm PLAY deck vào bị lệch phách, app tự khớp tempo và phách ngay với deck đang phát.</p></div>
         <div class="card"><div class="ic">◉</div><h3>Chọn bài ngay trên bàn</h3><p>Bấm hai SHIFT: nút CUE tai nghe chọn bài, MASTER nạp bài; không cần chạm màn hình.</p></div>
-        <div class="card"><div class="ic">✦</div><h3>Hot cue, Pad FX, Loop, Sampler</h3><p>8 pad mỗi deck, 16 hiệu ứng pad, Smart CFX 5 preset, sampler thay được bằng âm của bạn.</p></div>
+        <div class="card"><div class="ic">✦</div><h3>Hot cue, Pad FX, Loop, Sampler</h3><p>8 pad mỗi deck, hiệu ứng pad 2 bank thường + bank PRO (GATE, PHASER, REVERSE, AUTO-FILTER, PING-PONG), Smart CFX 5 preset, sampler thay được.</p></div>
         <div class="card"><div class="ic">●</div><h3>Ghi âm buổi diễn</h3><p>Ghi cả set ra file: bản miễn phí AAC 128 kbps, bản Pro WAV gốc không nén.</p></div>
         <div class="card"><div class="ic">⇪</div><h3>Xuất sang rekordbox</h3><p>Xuất file XML gồm BPM, tông, beatgrid, cue INTRO/DROP/OUTRO và điểm chuyển bài.</p></div>
       </div>
@@ -266,11 +311,18 @@
           </ol>
 
           <h3 id="hd-ket-noi">2. Kết nối lần đầu</h3>
+          <p><b>Qua cáp USB-C:</b></p>
           <ol>
             <li>Cắm FLX2 vào điện thoại. Android hỏi mở bằng Vecobox DJ thì chọn <b>Luôn luôn</b>.</li>
             <li>Kiểm tra đèn MIDI dưới nút đĩa ở giữa màn hình: chấm xanh lá là đã kết nối, xám là chưa, nháy trắng là đang nhận tín hiệu từ bàn.</li>
-            <li>Vào <b>⚙ Cài đặt → Ngõ ra âm thanh</b>, chọn nơi phát nhạc.</li>
           </ol>
+          <p><b>Không dây qua Bluetooth MIDI</b> (khi không muốn cắm cáp — bàn cần cấp nguồn bằng sạc/pin dự phòng):</p>
+          <ol>
+            <li>Bật nguồn FLX2, để đèn Bluetooth MIDI trên bàn nhấp nháy; bật Bluetooth điện thoại.</li>
+            <li>Vào <b>⚙ Cài đặt → Kết nối controller</b>, gạt <b>Kết nối Bluetooth</b> — app tự tìm và nối FLX2.</li>
+            <li>Bluetooth chỉ truyền điều khiển, không truyền âm thanh; âm thanh ra từ điện thoại (độ trễ ~300–400 ms). Muốn phản hồi tức thì (scratch) thì dùng cáp + loa có dây.</li>
+          </ol>
+          <p>Rồi vào <b>⚙ Cài đặt → Ngõ ra âm thanh</b> chọn nơi phát nhạc.</p>
           <div class="tbl"><table>
             <tr><th>Ngõ ra</th><th>Phát ra đâu</th><th>Độ trễ</th><th>Dùng khi</th></tr>
             <tr><td>Điện thoại / Bluetooth<br><span class="tag orig">mặc định</span></td><td>Loa Bluetooth đang kết nối; không có thì tai nghe dây rồi loa điện thoại</td><td>Khoảng 380–400 ms với loa/tai nghe Bluetooth phổ biến</td><td>Tập, mix chuyển bài, phát nhạc nền với Auto Mix</td></tr>
@@ -355,6 +407,8 @@
             <tr><td>Auto Mix</td><td>Phát bài đầu tiên</td><td>Tới START B tự PLAY bài sau đúng phách, kéo crossfader, khớp phách, đổi bass, tắt lời trùng, nạp bài kế trong playlist</td></tr>
             <tr><td>Super Smart Fader</td><td>Cho hai bài cùng chạy, chỉ đẩy volume bài mới lên, kéo bài cũ xuống</td><td>Bài to hơn làm chủ nhịp; bài kia tự bám tempo và phách; chỉ bài to hơn có bass; tắt lời bài nhỏ hơn khi trùng</td></tr>
             <tr><td>Tự tắt vocal trùng</td><td>Chuyển bài như bình thường</td><td>Hai bài cùng hát thì tắt dần lời một bài trong 0,3 giây, giữ nhạc nền; hết trùng thì bật lại</td></tr>
+            <tr><td>Auto Match</td><td>Bấm PLAY deck vào (dù lệch phách)</td><td>Tự khớp tempo và dời phách ngay với deck đang phát</td></tr>
+            <tr><td>Tự chọn bài tiếp theo</td><td>Phát một deck, để deck kia trống</td><td>Tự nạp sẵn bài kế trong playlist vào deck trống</td></tr>
           </table></div>
           <div class="note">Tách lời dùng mô hình AI Spleeter chạy ngay trên điện thoại, khoảng 7–8 giây mỗi bài, không gửi nhạc đi đâu. Spleeter có thể còn sót chút lời.</div>
 
@@ -421,8 +475,11 @@
           </figure>
           <div class="tbl"><table>
             <tr><th>Mục</th><th>Tác dụng</th><th>Mặc định</th></tr>
-            <tr><td>Tài khoản &amp; Gói</td><td>Số điện thoại và gói đang dùng</td><td>Miễn phí</td></tr>
+            <tr><td>Tài khoản &amp; Gói<br><span class="tag orig">ở đầu</span></td><td>Số điện thoại và gói đang dùng</td><td>Miễn phí</td></tr>
+            <tr><td>Kết nối controller</td><td>Gạt <b>Kết nối Bluetooth</b> để nối FLX2 không dây</td><td>—</td></tr>
             <tr><td>Auto Mix</td><td>App tự chuyển bài trọn playlist</td><td>Bật</td></tr>
+            <tr><td>Auto Match</td><td>Bấm PLAY lệch tự khớp phách với deck đang phát</td><td>Tắt</td></tr>
+            <tr><td>Tự chọn bài tiếp theo</td><td>Tự nạp bài kế vào deck trống</td><td>Tắt</td></tr>
             <tr><td>Super Smart Fader</td><td>Chỉ cần đẩy volume, app khớp nhịp, đổi bass, tắt lời trùng</td><td>Tắt</td></tr>
             <tr><td>Tự tắt vocal trùng</td><td>Tắt lời một bài khi hai bài cùng hát</td><td>Tắt</td></tr>
             <tr><td>Ngõ ra âm thanh</td><td>Điện thoại / Bluetooth hoặc Bàn DJ (FLX2)</td><td>Điện thoại</td></tr>
