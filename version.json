@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "0.5.2",
+  "versionCode": 8,
+  "versionName": "0.5.3",
   "minVersionCode": 2,
-  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5.2/vecobox-dj.apk",
-  "notes": "Sửa lỗi hết bộ nhớ khi chơi lâu hoặc nạp bài dài (báo \"Failed to allocate\"); app dùng ít bộ nhớ hơn gần một nửa khi tách lời và chuyển bài."
+  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5.3/vecobox-dj.apk",
+  "notes": "Auto Mix mới: chế độ Thông minh tự tìm chỗ chuyển hay nhất; bass bài mới nổ đúng DROP; chọn độ dài đoạn chuyển 4–32 ô nhịp, hợp bài build-up dài; thêm hiệu ứng Roll 1/2 và CFX tự động khi chuyển bài."
 }

@@ -183,7 +183,7 @@
       <a class="btn primary" href="https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk">⬇ Tải APK cho Android</a>
       <a class="btn" href="#huong-dan">Xem hướng dẫn</a>
     </div>
-    <div class="meta">Phiên bản 0.5.2 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
+    <div class="meta">Phiên bản 0.5.3 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
     <div class="shot"><img src="img/main.jpg?v=3" alt="Màn hình chính Vecobox DJ: hai deck, sóng nhạc, mixer và 8 pad mỗi bên" width="1400" height="630"></div>
   </div>
 
@@ -400,7 +400,7 @@
           <h4>Mốc START B</h4>
           <ol>
             <li>Bài A đang phát, bài B nạp trên deck kia và đang dừng.</li>
-            <li>App lấy lúc hết nhạc của A và điểm DROP của B, tính ngược xem phải cho B vào từ khi nào (tối đa 32 ô nhịp trước).</li>
+            <li>App lấy lúc hết nhạc của A và điểm DROP của B, tính ngược xem phải cho B vào từ khi nào (tối đa 16 ô nhịp trước, chỉnh được trong Cài đặt).</li>
             <li>Trên sóng của A hiện dải xanh và chữ START B. Tới vạch đó, bấm PLAY deck B (đã bật SYNC).</li>
             <li>Nạp nhầm bài, đổi bài hoặc để A chạy quá mốc: app tự tính lại.</li>
           </ol>
@@ -426,8 +426,17 @@
             <tr><td>Tự chọn bài tiếp theo</td><td>Phát một deck, để deck kia trống</td><td>Tự nạp sẵn bài kế trong playlist vào deck trống</td></tr>
           </table></div>
           <div class="note">Tách lời chạy ngay trên điện thoại, khoảng 7–8 giây mỗi bài, không gửi nhạc đi đâu. Một số bài có thể còn sót chút lời.</div>
+          <h4>Chỉnh cách Auto Mix chuyển bài</h4>
+          <p>Trong <b>⚙ Cài đặt → Chuyển bài</b>:</p>
+          <ul>
+            <li><b>Cách chuyển bài</b>: <b>DROP cuối bài</b> phát hết bài cũ rồi DROP bài mới nổ. <b>Thông minh</b> chấm điểm nhiều chỗ (năng lượng, lời, bass, tông) rồi chuyển ở chỗ hay nhất, không cần đợi hết bài.</li>
+            <li><b>Mỗi bài phát tối thiểu</b>: từ 1 phút tới hết bài, chỉ dùng cho cách Thông minh.</li>
+            <li><b>Đoạn chuyển dài tối đa</b>: 4, 8, 16 hoặc 32 ô nhịp. Bài có build-up dài hơn thì vào thẳng khúc cuối trước DROP.</li>
+            <li><b>Đổi bass lúc nào</b>: <b>Ngay DROP</b> tắt hẳn bass bài mới tới đúng DROP mới bật; <b>Giữa đoạn</b> đổi êm hơn. Chuyển xong, bass bài mới tự về bình thường.</li>
+          </ul>
           <h4>Hiệu ứng khi chuyển bài</h4>
-          <p>Khi bật Auto Mix, vào <b>⚙ Cài đặt → Hiệu ứng khi chuyển bài</b> để thêm hiệu ứng ở cuối bài cũ; tiếng bài cũ cắt đúng lúc DROP bài mới nổ. <b>Tự động</b>: app chọn kiểu hợp với hai bài. <b>Ngẫu nhiên</b>: mỗi lần một kiểu. Hoặc chọn cố định: Echo Out + Filter, Reverb + Filter, Echo + Reverb, Loop Roll + Filter, Echo + Trans, Reverse, Phanh đĩa, Xoay ngược đĩa.</p>
+          <p>Khi bật Auto Mix, vào <b>⚙ Cài đặt → Hiệu ứng khi chuyển bài</b> để thêm hiệu ứng ở cuối bài cũ; tiếng bài cũ cắt đúng lúc DROP bài mới nổ. <b>Tự động</b>: app chọn kiểu hợp với hai bài. <b>Ngẫu nhiên</b>: mỗi lần một kiểu. Hoặc chọn cố định: Echo Out + Filter, Reverb + Filter, Echo + Reverb, Loop Roll + Filter, Echo + Trans, Reverse, Phanh đĩa, Xoay ngược đĩa, Roll 1/2. Đoạn chuyển 4 ô nhịp hợp nhất với Roll 1/2.</p>
+          <p><b>CFX khi chuyển bài</b>: app tự vặn núm CFX của bài cũ trong 8 phách cuối (Filter, Echo, Space, Crush, Noise, Jet), xong trả núm về như cũ. Dùng chung với hiệu ứng ở trên được.</p>
           <h4>Tempo cả set</h4>
           <p>Giữ lâu ô BPM ở màn chính, nhập số rồi bấm <b>Áp dụng</b>: bài đang phát và mọi bài nạp sau chạy cùng một tempo. Bài lệch quá 25% giữ tempo gốc để không bị méo tiếng. Trong <b>⚙ Cài đặt → Tempo cả set</b> còn có:</p>
           <ul>
@@ -506,7 +515,12 @@
             <tr><td>Tài khoản &amp; Gói<br><span class="tag orig">ở đầu</span></td><td>Số điện thoại và gói đang dùng</td><td>Miễn phí</td></tr>
             <tr><td>Kết nối controller</td><td>Gạt <b>Kết nối Bluetooth</b> để chọn bàn không dây; chọn loại bàn DDJ-FLX2 / DDJ-200</td><td>DDJ-FLX2</td></tr>
             <tr><td>Auto Mix</td><td>App tự chuyển bài trọn playlist</td><td>Bật</td></tr>
+            <tr><td>Cách chuyển bài</td><td>DROP cuối bài, hoặc Thông minh (app tự tìm chỗ hay nhất)</td><td>DROP cuối bài</td></tr>
+            <tr><td>Mỗi bài phát tối thiểu</td><td>1 phút tới hết bài, dùng cho cách Thông minh</td><td>1 phút 30 giây</td></tr>
+            <tr><td>Đoạn chuyển dài tối đa</td><td>4 / 8 / 16 / 32 ô nhịp</td><td>16 ô nhịp</td></tr>
+            <tr><td>Đổi bass lúc nào</td><td>Ngay DROP hoặc giữa đoạn chuyển</td><td>Ngay DROP</td></tr>
             <tr><td>Hiệu ứng khi chuyển bài</td><td>Auto Mix thêm echo, reverb, loop, reverse, phanh đĩa… ở cuối bài cũ</td><td>Tắt</td></tr>
+            <tr><td>CFX khi chuyển bài</td><td>Tự vặn núm CFX của bài cũ ở 8 phách cuối</td><td>Tắt</td></tr>
             <tr><td>Tempo cả set</td><td>Về tempo gốc, theo bài trước, hoặc một BPM cho mọi bài</td><td>Về tempo gốc</td></tr>
             <tr><td>Auto Match</td><td>Bấm PLAY lệch tự khớp phách với deck đang phát</td><td>Tắt</td></tr>
             <tr><td>Tự chọn bài tiếp theo</td><td>Tự nạp bài kế vào deck trống</td><td>Tắt</td></tr>
