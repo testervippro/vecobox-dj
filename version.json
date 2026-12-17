@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versionName": "0.5",
+  "versionCode": 6,
+  "versionName": "0.5.1",
   "minVersionCode": 2,
-  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5/vecobox-dj.apk",
-  "notes": "Hỗ trợ DDJ-200; chọn bàn khi nối Bluetooth; nhớ hot cue theo bài; sửa BPM và beatgrid; sắp xếp thư viện; lịch sử bài đã chơi; nhạc và ghi âm chạy tiếp khi tắt màn hình; tự khôi phục bản ghi âm; Pro dùng trên 2 máy mỗi số điện thoại."
+  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5.1/vecobox-dj.apk",
+  "notes": "Auto Mix có hiệu ứng chuyển bài (echo, reverb, loop, reverse, phanh đĩa…); tempo chung cho cả set: giữ lâu ô BPM; START B luôn đúng vạch ô nhịp, vạch hai deck thẳng hàng; tin nhắn gọn, không che màn hình; sửa lỗi app không mở được trên Android 10 và lỗi xuất rekordbox trên Android 10–12."
 }

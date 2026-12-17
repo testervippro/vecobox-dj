@@ -183,7 +183,7 @@
       <a class="btn primary" href="https://github.com/testervippro/vecobox-dj/releases/latest/download/vecobox-dj.apk">⬇ Tải APK cho Android</a>
       <a class="btn" href="#huong-dan">Xem hướng dẫn</a>
     </div>
-    <div class="meta">Phiên bản 0.5 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
+    <div class="meta">Phiên bản 0.5.1 · khoảng 85 MB · Android 10 trở lên · miễn phí 30 phút mỗi phiên</div>
     <div class="shot"><img src="img/main.jpg?v=3" alt="Màn hình chính Vecobox DJ: hai deck, sóng nhạc, mixer và 8 pad mỗi bên" width="1400" height="630"></div>
   </div>
 
@@ -345,9 +345,9 @@
             <tr><td>Ảnh bìa, tên bài, thời gian còn lại</td><td>Chạm tên bài để mở thư viện nạp bài cho deck đó</td></tr>
             <tr><td>Thanh tổng quan cả bài</td><td>Kim phát chạy từ trái sang phải; vạch START B, DROP, hot cue hiện ở đây</td></tr>
             <tr><td>Nút đĩa + đèn MIDI</td><td>Mở thư viện; đèn báo kết nối bàn DJ</td></tr>
-            <tr><td>Ô BPM</td><td>BPM sau chỉnh tempo, % tempo, tông Camelot. Giữ lâu để sửa BPM, phách và DROP</td></tr>
+            <tr><td>Ô BPM</td><td>BPM sau chỉnh tempo, % tempo, tông Camelot. Giữ lâu để đặt tempo chung cho mọi bài (chữ vàng là đang bật) hoặc sửa nhịp của bài này</td></tr>
             <tr><td>Ô dải tempo</td><td>Chạm để đổi ±6 / ±10 / ±16 / ±25 / WIDE</td></tr>
-            <tr><td>SYNC</td><td>Khớp tempo và phách với deck kia; chữ vàng là đang bật</td></tr>
+            <tr><td>SYNC</td><td>Khớp tempo và ô nhịp với deck kia, vạch nhịp hai deck thẳng hàng; chữ vàng là đang bật</td></tr>
             <tr><td>REC</td><td>Ghi âm cả buổi vào thư mục Music/Vecobox DJ; app bị tắt giữa chừng thì lần mở sau tự lưu nốt</td></tr>
             <tr><td>⚙</td><td>Mở Cài đặt</td></tr>
             <tr><td>Dòng chữ vàng</td><td>Thứ tự bài trong playlist (ví dụ 9/80) và tên bài, chạy chữ khi dài</td></tr>
@@ -405,7 +405,7 @@
             <li>Nạp nhầm bài, đổi bài hoặc để A chạy quá mốc: app tự tính lại.</li>
           </ol>
           <h4>Sửa BPM, phách và DROP khi app nhận sai</h4>
-          <p>Giữ lâu ô BPM của deck đó để mở bảng sửa. Sóng nhạc vẫn hiện để bạn canh vạch nhịp, thay đổi có tác dụng ngay và được nhớ theo bài.</p>
+          <p>Giữ lâu ô BPM của deck đó → <b>Sửa nhịp bài này</b> để mở bảng sửa. Sóng nhạc vẫn hiện để bạn canh vạch nhịp, thay đổi có tác dụng ngay và được nhớ theo bài.</p>
           <figure>
             <img src="img/grid.jpg" alt="Bảng sửa BPM, phách và DROP nằm dưới sóng nhạc" width="1400" height="630" loading="lazy">
             <figcaption>Bảng sửa nhịp của deck 1.</figcaption>
@@ -426,6 +426,16 @@
             <tr><td>Tự chọn bài tiếp theo</td><td>Phát một deck, để deck kia trống</td><td>Tự nạp sẵn bài kế trong playlist vào deck trống</td></tr>
           </table></div>
           <div class="note">Tách lời chạy ngay trên điện thoại, khoảng 7–8 giây mỗi bài, không gửi nhạc đi đâu. Một số bài có thể còn sót chút lời.</div>
+          <h4>Hiệu ứng khi chuyển bài</h4>
+          <p>Khi bật Auto Mix, vào <b>⚙ Cài đặt → Hiệu ứng khi chuyển bài</b> để thêm hiệu ứng ở cuối bài cũ; tiếng bài cũ cắt đúng lúc DROP bài mới nổ. <b>Tự động</b>: app chọn kiểu hợp với hai bài. <b>Ngẫu nhiên</b>: mỗi lần một kiểu. Hoặc chọn cố định: Echo Out + Filter, Reverb + Filter, Echo + Reverb, Loop Roll + Filter, Echo + Trans, Reverse, Phanh đĩa, Xoay ngược đĩa.</p>
+          <h4>Tempo cả set</h4>
+          <p>Giữ lâu ô BPM ở màn chính, nhập số rồi bấm <b>Áp dụng</b>: bài đang phát và mọi bài nạp sau chạy cùng một tempo. Bài lệch quá 25% giữ tempo gốc để không bị méo tiếng. Trong <b>⚙ Cài đặt → Tempo cả set</b> còn có:</p>
+          <ul>
+            <li><b>Về tempo gốc</b> (mặc định): chuyển bài xong, bài mới từ từ về tốc độ gốc.</li>
+            <li><b>Theo bài trước</b>: bài mới giữ tempo của bài trước, cứ thế tới hết set.</li>
+            <li><b>Một tempo cho cả set</b>: giống khi giữ lâu ô BPM.</li>
+          </ul>
+          <div class="note">Đổi tempo thì cao độ cũng đổi theo: nhanh hơn thì tiếng cao hơn, chậm hơn thì trầm hơn. Lệch dưới 3% thường khó nhận ra.</div>
           <h4>Rời app hoặc tắt màn hình</h4>
           <p>Nhạc, Auto Mix và ghi âm vẫn chạy. Thông báo Vecobox DJ có nút dừng/phát. Vuốt app khỏi danh sách gần đây là tắt hẳn. Nút trên loa hay tai nghe Bluetooth không điều khiển app, để lỡ tay không làm tắt nhạc.</p>
 
@@ -496,6 +506,8 @@
             <tr><td>Tài khoản &amp; Gói<br><span class="tag orig">ở đầu</span></td><td>Số điện thoại và gói đang dùng</td><td>Miễn phí</td></tr>
             <tr><td>Kết nối controller</td><td>Gạt <b>Kết nối Bluetooth</b> để chọn bàn không dây; chọn loại bàn DDJ-FLX2 / DDJ-200</td><td>DDJ-FLX2</td></tr>
             <tr><td>Auto Mix</td><td>App tự chuyển bài trọn playlist</td><td>Bật</td></tr>
+            <tr><td>Hiệu ứng khi chuyển bài</td><td>Auto Mix thêm echo, reverb, loop, reverse, phanh đĩa… ở cuối bài cũ</td><td>Tắt</td></tr>
+            <tr><td>Tempo cả set</td><td>Về tempo gốc, theo bài trước, hoặc một BPM cho mọi bài</td><td>Về tempo gốc</td></tr>
             <tr><td>Auto Match</td><td>Bấm PLAY lệch tự khớp phách với deck đang phát</td><td>Tắt</td></tr>
             <tr><td>Tự chọn bài tiếp theo</td><td>Tự nạp bài kế vào deck trống</td><td>Tắt</td></tr>
             <tr><td>Super Smart Fader</td><td>Chỉ cần đẩy volume, app khớp nhịp, đổi bass, tắt lời trùng</td><td>Tắt</td></tr>
@@ -504,9 +516,9 @@
             <tr><td>Chất lượng ghi âm</td><td>AAC 128 kbps (.m4a) hoặc WAV gốc (Pro)</td><td>AAC</td></tr>
             <tr><td>Custom, Quantize</td><td>Chọn bài trên bàn; hot cue/loop bắt vào phách</td><td>Tắt / Bật</td></tr>
             <tr><td>CUE ở phách đầu</td><td>Nạp bài là đặt sẵn CUE ở phách đầu có tiếng</td><td>Tắt</td></tr>
-            <tr><td>Chặn thông báo</td><td>Bật Không làm phiền khi mở app, rời app là trả lại</td><td>Tắt</td></tr>
+            <tr><td>Ẩn tin của app</td><td>Màn chính không hiện tin nhắn của app; lỗi mất tiếng, ghi âm vẫn báo ở dòng chữ vàng.</td><td>Tắt</td></tr>
             <tr><td>Sampler</td><td>Thay 8 âm bằng file của bạn</td><td>Âm có sẵn</td></tr>
-            <tr><td>Trợ giúp</td><td>Phiên bản app, hướng dẫn nhanh 4 bước, mở trang hướng dẫn này</td><td>—</td></tr>
+            <tr><td>Trợ giúp</td><td>Phiên bản app, giấy phép phần mềm, hướng dẫn nhanh 4 bước, mở trang hướng dẫn này</td><td>—</td></tr>
           </table></div>
 
           <h3 id="hd-rekordbox">9. Xuất sang rekordbox</h3>
@@ -525,8 +537,8 @@
             <tr><td>Có tiếng rè lạ dù không vặn CFX</td><td>Smart CFX đang bật và núm CFX lệch tâm. Trả núm về giữa hoặc bấm MASTER để tắt</td></tr>
             <tr><td>CUE tai nghe / MASTER lại đổi bài</td><td>CUSTOM đang bật: bấm hai SHIFT trong 1 giây để tắt</td></tr>
             <tr><td>Bài trên Drive không nạp được</td><td>Mất mạng. Bài đang trên deck vẫn phát; đi diễn nên có sẵn nhạc trong máy</td></tr>
-            <tr><td>START B đặt sai chỗ</td><td>App nhận sai DROP: giữ lâu ô BPM → <b>DROP ở đây</b></td></tr>
-            <tr><td>Hai bài lệch phách dù đã SYNC</td><td>App nhận sai BPM hoặc phách: giữ lâu ô BPM để sửa</td></tr>
+            <tr><td>START B đặt sai chỗ</td><td>App nhận sai DROP: giữ lâu ô BPM → <b>Sửa nhịp bài này</b> → <b>DROP ở đây</b></td></tr>
+            <tr><td>Hai bài lệch phách dù đã SYNC</td><td>App nhận sai BPM hoặc phách: giữ lâu ô BPM → <b>Sửa nhịp bài này</b></td></tr>
             <tr><td>Bluetooth không thấy bàn</td><td>Bàn có thể đang nối với máy khác: giữ 2 nút BEAT SYNC hơn 1 giây để reset, đèn nhấp nháy thì quét lại</td></tr>
             <tr><td>Báo “đã dùng đủ số máy cho phép”</td><td>Số này đã dùng Pro trên 2 máy: nhắn người bán gỡ máy cũ, rồi bấm Cập nhật gói</td></tr>
             <tr><td>Vài tiếng lách tách vài giây đầu</td><td>App đang dò bộ đệm âm thanh nhỏ nhất; tự hết sau vài giây</td></tr>
