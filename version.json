@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versionName": "0.5.1",
+  "versionCode": 7,
+  "versionName": "0.5.2",
   "minVersionCode": 2,
-  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5.1/vecobox-dj.apk",
-  "notes": "Auto Mix có hiệu ứng chuyển bài (echo, reverb, loop, reverse, phanh đĩa…); tempo chung cho cả set: giữ lâu ô BPM; START B luôn đúng vạch ô nhịp, vạch hai deck thẳng hàng; tin nhắn gọn, không che màn hình; sửa lỗi app không mở được trên Android 10 và lỗi xuất rekordbox trên Android 10–12."
+  "apk": "https://github.com/testervippro/vecobox-dj/releases/download/v0.5.2/vecobox-dj.apk",
+  "notes": "Sửa lỗi hết bộ nhớ khi chơi lâu hoặc nạp bài dài (báo \"Failed to allocate\"); app dùng ít bộ nhớ hơn gần một nửa khi tách lời và chuyển bài."
 }
